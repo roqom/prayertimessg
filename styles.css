@@ -432,7 +432,7 @@ a.blog-tag:hover {
 /* Footer navigation */
 .footer-nav {
   margin-top: 2rem;
-  text-align: left;
+  text-align: center;
   font-size: 0.875rem;
   line-height: 1.8;
   font-weight: 400;
@@ -463,7 +463,7 @@ a.blog-tag:hover {
 
 .site-footer {
   margin-top: 1.5rem;
-  text-align: left;
+  text-align: center;
   color: var(--color-grey);
   font-size: 0.8125rem;
   line-height: 1.6;
