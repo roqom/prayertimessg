@@ -1,7 +1,16 @@
 const https = require('https');
 const fs = require('fs');
+const path = require('path');
+const { buildBlog } = require('./build-blog');
 
 const API_URL = 'https://api.prayertimes.sg/api/v1/prayer-times/today';
+const OUTPUT_DIRECTORY = path.join(__dirname, 'dist');
+const FALLBACK_DESCRIPTION = 'See daily Singapore prayer times based on the MUIS prayer timetable.';
+const PUBLIC_FILES = [
+  'about.html', 'health.html', 'styles.css', 'script.js', 'footer.js', 'blog-filter.js',
+  'favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png',
+  'site.webmanifest', 'web-app-manifest-192x192.png', 'web-app-manifest-512x512.png', 'fonts',
+];
 
 const PRAYER_ORDER = [
   { key: 'subuh',   name: 'Subuh'   },
@@ -14,30 +23,29 @@ const PRAYER_ORDER = [
 
 function fetchJSON(url) {
   return new Promise((resolve, reject) => {
-    https.get(url, (res) => {
+    https.get(url, { signal: AbortSignal.timeout(10000) }, (res) => {
       let body = '';
       res.on('data', chunk => body += chunk);
+      res.on('error', reject);
       res.on('end', () => {
         if (res.statusCode !== 200) {
           reject(new Error(`HTTP ${res.statusCode}`));
-        } else {
+          return;
+        }
+        try {
           resolve(JSON.parse(body));
+        } catch (error) {
+          reject(error);
         }
       });
     }).on('error', reject);
   });
 }
 
-function buildMetaDescription(data) {
+function buildMetaDescription(data, formattedDate) {
   const times = data.times_ampm || data.times;
-
-  // Derive short day name in SGT from the API's gregorian date string
-  // friendly_date is e.g. "25 May 2026"
-  const date = new Date(data.friendly_date);
-  const dayName = date.toLocaleDateString('en-SG', { weekday: 'short', timeZone: 'Asia/Singapore' });
-
   const timeParts = PRAYER_ORDER.map(({ key, name }) => `${name}. ${times[key]}`).join(' ; ');
-  return `${dayName}, ${data.friendly_date} - ${data.hijri_date} ; ${timeParts}.`;
+  return `${formattedDate} - ${data.hijri_date} ; ${timeParts}.`;
 }
 
 function buildFallbackItems(data) {
@@ -48,51 +56,61 @@ function buildFallbackItems(data) {
         </li>`).join('\n');
 }
 
-async function main() {
-  console.log('Fetching today\'s prayer times...');
-  const data = await fetchJSON(API_URL);
-  console.log(`Got data for: ${data.friendly_date}`);
+function renderHomepage(html, data) {
+  const formattedDate = data
+    ? `${new Date(`${data.date}T00:00:00Z`).toLocaleDateString('en-SG', { weekday: 'short', timeZone: 'Asia/Singapore' })}, ${data.friendly_date}`
+    : '';
+  const metaDesc = data ? buildMetaDescription(data, formattedDate) : FALLBACK_DESCRIPTION;
+  const items = data ? buildFallbackItems(data) : '        <li class="prayer-item">Prayer times are currently unavailable.</li>';
 
-  let html = fs.readFileSync('index.html', 'utf8');
-
-  // Patch meta description
-  const metaDesc = buildMetaDescription(data);
-  html = html.replace(
+  return html.replace(
     /<meta name="description" content="[^"]*">/,
     `<meta name="description" content="${metaDesc}">`
-  );
-
-  // Patch JSON-LD description
-  html = html.replace(
+  ).replace(
     /("description":\s*")[^"]*(")/,
     `$1${metaDesc}$2`
-  );
-
-  // Patch Hijri date fallback
-  html = html.replace(
+  ).replace(
     /(<p id="hijri-date" class="date-line">)[^<]*(<\/p>)/,
-    `$1${data.hijri_date}$2`
-  );
-
-  // Patch Gregorian date fallback
-  const times = data.times_ampm || data.times;
-  const date = new Date(data.friendly_date);
-  const dayName = date.toLocaleDateString('en-SG', { weekday: 'short', timeZone: 'Asia/Singapore' });
-  html = html.replace(
+    `$1${data?.hijri_date || ''}$2`
+  ).replace(
     /(<p id="gregorian-date" class="date-line">)[^<]*(<\/p>)/,
-    `$1${dayName}, ${data.friendly_date}$2`
-  );
-
-  // Patch prayer time list items
-  const newItems = buildFallbackItems(data);
-  html = html.replace(
+    `$1${formattedDate}$2`
+  ).replace(
     /(<ul id="prayer-times"[^>]*>)([\s\S]*?)(<\/ul>)/,
-    `$1\n${newItems}\n      $3`
+    `$1\n${items}\n      $3`
   );
+}
 
-  fs.writeFileSync('index.html', html, 'utf8');
-  console.log('index.html patched successfully.');
-  console.log(`Meta: ${metaDesc}`);
+async function fetchHomepageData() {
+  if (process.argv.includes('--offline')) return null;
+
+  try {
+    const data = await fetchJSON(API_URL);
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Singapore' }).format(new Date());
+    const times = data.times_ampm || data.times;
+    if (data.date !== today || !data.friendly_date || !data.hijri_date ||
+        !PRAYER_ORDER.every(({ key }) => /^\d{1,2}:\d{2}(?: [AP]M)?$/.test(times?.[key]))) {
+      throw new Error(`Missing or invalid prayer times for ${today}`);
+    }
+    return data;
+  } catch (error) {
+    console.warn(`Building without static prayer times: ${error.message}`);
+    return null;
+  }
+}
+
+async function main() {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  fs.rmSync(OUTPUT_DIRECTORY, { recursive: true, force: true });
+  fs.mkdirSync(OUTPUT_DIRECTORY);
+  for (const file of PUBLIC_FILES) {
+    fs.cpSync(path.join(__dirname, file), path.join(OUTPUT_DIRECTORY, file), { recursive: true });
+  }
+  buildBlog(OUTPUT_DIRECTORY);
+
+  const data = await fetchHomepageData();
+  fs.writeFileSync(path.join(OUTPUT_DIRECTORY, 'index.html'), renderHomepage(homepage, data));
+  console.log(`Built site in ${path.relative(__dirname, OUTPUT_DIRECTORY)}.`);
 }
 
 main().catch(err => {
