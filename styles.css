@@ -473,6 +473,15 @@ a.blog-tag:hover {
   margin: 0.25rem 0;
 }
 
+.site-footer-button {
+  margin-bottom: 1.125rem;
+}
+
+.site-footer-button img {
+  display: block;
+  margin-inline: auto;
+}
+
 .site-footer-link {
   display: inline-flex;
   align-items: center;

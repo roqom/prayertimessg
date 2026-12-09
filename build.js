@@ -10,6 +10,7 @@ const PUBLIC_FILES = [
   'about.html', 'health.html', 'styles.css', 'script.js', 'footer.js', 'blog-filter.js',
   'favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png',
   'site.webmanifest', 'web-app-manifest-192x192.png', 'web-app-manifest-512x512.png', 'fonts',
+  'assets',
 ];
 
 const PRAYER_ORDER = [
