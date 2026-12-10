@@ -438,10 +438,6 @@ a.blog-tag:hover {
   font-weight: 400;
 }
 
-.footer-nav-group + .footer-nav-group {
-  margin-top: 0.4rem;
-}
-
 .nav-link {
   color: #c0c0c0;
   text-decoration: none;
@@ -481,6 +477,66 @@ a.blog-tag:hover {
 
 .site-footer-button img {
   display: block;
+}
+
+.footer-uptime {
+  --uptime-dot-color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-bottom: 1.125rem;
+  color: inherit;
+  color: light-dark(var(--color-grey), #b9bec7);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.footer-uptime:hover,
+.footer-uptime:focus-visible {
+  text-decoration: underline;
+}
+
+.footer-uptime[data-uptime-state="up"] {
+  --uptime-dot-color: #10b981;
+}
+
+.footer-uptime:is([data-uptime-state="checking"], [data-uptime-state="degraded"]) {
+  --uptime-dot-color: #f59e0b;
+}
+
+.footer-uptime[data-uptime-state="down"] {
+  --uptime-dot-color: #ef4444;
+}
+
+.footer-uptime-dot {
+  position: relative;
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--uptime-dot-color);
+}
+
+.footer-uptime-percentage {
+  color: #047857;
+  color: light-dark(#047857, #6ee7b7);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-uptime:is([data-uptime-state="up"], [data-uptime-state="checking"], [data-uptime-state="degraded"], [data-uptime-state="down"]) .footer-uptime-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0.35rem 0.1rem var(--uptime-dot-color);
+    animation: footer-uptime-glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes footer-uptime-glow {
+  from { opacity: 0.2; }
+  to { opacity: 0.65; }
 }
 
 .site-footer-link {
