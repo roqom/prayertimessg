@@ -473,6 +473,7 @@ a.blog-tag:hover {
 .site-footer-button {
   display: flex;
   justify-content: center;
+  gap: 0.5rem;
   margin-bottom: 1.125rem;
 }
 
