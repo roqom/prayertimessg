@@ -460,7 +460,8 @@ a.blog-tag:hover {
 .site-footer {
   margin-top: 1.5rem;
   text-align: center;
-  color: var(--color-grey);
+  color: #6b6b6b;
+  color: light-dark(#6b6b6b, #b9bec7);
   font-size: 0.8125rem;
   line-height: 1.6;
 }
@@ -481,14 +482,18 @@ a.blog-tag:hover {
 
 .footer-uptime {
   --uptime-dot-color: #9ca3af;
+  --uptime-number-color: #52525b;
+  --uptime-number-dark-color: #b9bec7;
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
+  min-block-size: 1.6em;
+  max-inline-size: 100%;
   margin-bottom: 1.125rem;
   color: inherit;
-  color: light-dark(var(--color-grey), #b9bec7);
   text-decoration: none;
   text-underline-offset: 0.2em;
+  vertical-align: top;
 }
 
 .footer-uptime:hover,
@@ -496,16 +501,22 @@ a.blog-tag:hover {
   text-decoration: underline;
 }
 
-.footer-uptime[data-uptime-state="up"] {
+.footer-uptime[data-uptime-state="operational"] {
   --uptime-dot-color: #10b981;
+  --uptime-number-color: #047857;
+  --uptime-number-dark-color: #6ee7b7;
 }
 
-.footer-uptime:is([data-uptime-state="checking"], [data-uptime-state="degraded"]) {
+.footer-uptime[data-uptime-state="partial_outage"] {
   --uptime-dot-color: #f59e0b;
+  --uptime-number-color: #92400e;
+  --uptime-number-dark-color: #fcd34d;
 }
 
-.footer-uptime[data-uptime-state="down"] {
+.footer-uptime[data-uptime-state="major_outage"] {
   --uptime-dot-color: #ef4444;
+  --uptime-number-color: #b91c1c;
+  --uptime-number-dark-color: #fca5a5;
 }
 
 .footer-uptime-dot {
@@ -518,13 +529,23 @@ a.blog-tag:hover {
 }
 
 .footer-uptime-percentage {
-  color: #047857;
-  color: light-dark(#047857, #6ee7b7);
+  color: var(--uptime-number-color);
+  color: light-dark(var(--uptime-number-color), var(--uptime-number-dark-color));
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-uptime-state {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .footer-uptime:is([data-uptime-state="up"], [data-uptime-state="checking"], [data-uptime-state="degraded"], [data-uptime-state="down"]) .footer-uptime-dot::after {
+  .footer-uptime[data-uptime-state="operational"] .footer-uptime-dot::after {
     content: '';
     position: absolute;
     inset: 0;

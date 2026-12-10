@@ -98,10 +98,11 @@
         <img src="assets/buttons/salam-rejab.png" alt="Salam Rejab — PrayerTimesSG" width="88" height="31" loading="lazy" decoding="async">
       </a>
     </div>
-    <a class="footer-uptime" href="https://status.prayertimes.sg" data-uptime-state="unknown">
+    <a class="footer-uptime" href="https://status.prayertimes.sg/" data-uptime-state="unknown" aria-labelledby="footer-uptime-text" aria-describedby="footer-uptime-description">
       <span class="footer-uptime-dot" aria-hidden="true"></span>
-      <span aria-live="polite" aria-atomic="true"><strong class="footer-uptime-percentage" hidden></strong><span class="footer-uptime-message">View system status</span></span>
+      <span id="footer-uptime-text" aria-live="polite" aria-atomic="true"><strong class="footer-uptime-percentage" hidden></strong><span class="footer-uptime-message">Status unavailable</span><span class="footer-uptime-state"></span></span>
     </a>
+    <span id="footer-uptime-description" hidden>The percentage represents combined 30-day uptime for PrayerTimesSG and the Prayer Times API.</span>
     <p>© 2025 - <span id="copyright-year">2026</span> PrayerTimesSG</p>
     <p>
       Maintained by Roqom. Powered by

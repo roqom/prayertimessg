@@ -12,82 +12,79 @@ updateCopyrightYear();
 window.addEventListener('pageshow', updateCopyrightYear);
 
 const uptimeLink = document.querySelector('.footer-uptime');
-const uptimeEndpoint = 'https://thunderclap.app/widgets/monitors/nQ1ZIfzrQvIfMB-Z.json?days=30';
-const uptimeMessages = {
-  up: 'Operational',
-  checking: 'Investigating potential issues',
-  degraded: 'Degraded performance',
-  down: 'Service disruption',
-  paused: 'Monitoring paused',
-  pending: 'Awaiting monitoring data',
-  unknown: 'View system status',
+const uptimeEndpoint = 'https://thunderclap.app/widgets/status_pages/Q9PmJWHDwEO-dt8j.json?days=30';
+const uptimeStates = {
+  operational: 'Operational',
+  partial_outage: 'Partial outage',
+  major_outage: 'Major outage',
+  unknown: 'Unknown',
 };
-const monitoringStart = Date.parse('2026-12-10');
-const dayLength = 24 * 60 * 60 * 1000;
-const singaporeDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Singapore' });
-const uptimeFormat = new Intl.NumberFormat('en-SG', { maximumSignificantDigits: 21, useGrouping: false });
+const preciseUptimeFormat = new Intl.NumberFormat('en-SG', { maximumSignificantDigits: 21, useGrouping: false });
+const uptimeRefreshInterval = 60000;
+let uptimeRefreshTimer;
+let uptimeRequestPending = false;
 
 function isValidUptime(value) {
   return Number.isFinite(value) && value >= 0 && value <= 100;
 }
 
-function uptimeHistoryLabel(days) {
-  const today = Date.parse(singaporeDate.format(new Date()));
-  const recorded = 'recorded uptime';
-  if (!Array.isArray(days) || !days.length) return recorded;
-
-  const dailyCoverage = new Map();
-  let latestDay = -Infinity;
-  for (const day of days) {
-    const date = typeof day?.date === 'string' ? Date.parse(day.date) : NaN;
-    if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== day.date ||
-        date > today || dailyCoverage.has(date)) return recorded;
-    dailyCoverage.set(date, isValidUptime(day.uptime));
-    latestDay = Math.max(latestDay, date);
+function formatUptime(uptime) {
+  const rounded = uptime.toFixed(2);
+  if ((uptime < 100 && rounded === '100.00') || (uptime > 0 && rounded === '0.00')) {
+    return preciseUptimeFormat.format(uptime);
   }
+  return rounded;
+}
 
-  // The provider's latest calendar date can lag Singapore's at midnight.
-  if (latestDay < today - dayLength || latestDay < monitoringStart) return recorded;
-  const windowStart = latestDay - 29 * dayLength;
-  for (let date = Math.max(monitoringStart, windowStart); date <= latestDay; date += dayLength) {
-    if (!dailyCoverage.get(date)) return recorded;
-  }
+function renderFooterUptime(data) {
+  const message = uptimeLink.querySelector('.footer-uptime-message');
+  const percentage = uptimeLink.querySelector('.footer-uptime-percentage');
+  const stateText = uptimeLink.querySelector('.footer-uptime-state');
+  const validUptime = isValidUptime(data?.uptime);
+  const state = validUptime && typeof data.state === 'string' && Object.hasOwn(uptimeStates, data.state)
+    ? data.state
+    : 'unknown';
+  const value = validUptime ? `${formatUptime(data.uptime)}%` : '';
+  const label = validUptime ? ' uptime over 30 days' : 'Status unavailable';
+  const description = validUptime ? `. Current system status: ${uptimeStates[state]}.` : '';
 
-  if (windowStart <= monitoringStart) return 'uptime since monitoring began';
-  // Allow 30 full elapsed days after the potentially partial first day.
-  if (today - monitoringStart >= 31 * dayLength) return 'uptime over 30 days';
-  return recorded;
+  // Unchanged reads should not produce a new screen-reader announcement.
+  if (uptimeLink.dataset.uptimeState === state && percentage.textContent === value &&
+      message.textContent === label && stateText.textContent === description) return;
+
+  uptimeLink.dataset.uptimeState = state;
+  percentage.textContent = value;
+  percentage.hidden = !validUptime;
+  message.textContent = label;
+  stateText.textContent = description;
 }
 
 async function loadFooterUptime() {
-  const message = uptimeLink.querySelector('.footer-uptime-message');
-  const percentage = uptimeLink.querySelector('.footer-uptime-percentage');
-  message.textContent = 'Checking system status';
-
+  if (uptimeRequestPending) return;
+  uptimeRequestPending = true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const response = await fetch(uptimeEndpoint, { signal: controller.signal });
     if (!response.ok) throw new Error('Status request failed');
-    const data = await response.json();
-    const state = typeof data?.state === 'string' && Object.hasOwn(uptimeMessages, data.state)
-      ? data.state
-      : 'unknown';
-
-    uptimeLink.dataset.uptimeState = state;
-    message.textContent = uptimeMessages[state];
-    if (state === 'up' && isValidUptime(data.uptime)) {
-      percentage.textContent = `${uptimeFormat.format(data.uptime)}%`;
-      message.textContent = ` ${uptimeHistoryLabel(data.days)}`;
-      percentage.hidden = false;
-    }
+    renderFooterUptime(await response.json());
   } catch {
-    uptimeLink.dataset.uptimeState = 'unknown';
-    percentage.hidden = true;
-    message.textContent = uptimeMessages.unknown;
+    renderFooterUptime(null);
   } finally {
     clearTimeout(timeout);
+    uptimeRequestPending = false;
   }
 }
 
-if (uptimeLink) loadFooterUptime();
+function refreshVisibleUptime() {
+  clearTimeout(uptimeRefreshTimer);
+  if (document.hidden) return;
+  loadFooterUptime();
+  uptimeRefreshTimer = setTimeout(refreshVisibleUptime, uptimeRefreshInterval);
+}
+
+if (uptimeLink) {
+  uptimeLink.querySelector('.footer-uptime-message').textContent = 'Checking system status';
+  document.addEventListener('visibilitychange', refreshVisibleUptime);
+  refreshVisibleUptime();
+}
