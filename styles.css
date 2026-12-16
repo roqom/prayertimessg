@@ -271,18 +271,6 @@ body {
   text-underline-offset: 0.2em;
 }
 
-.blog-tag[data-tag="prayertimessg"] {
-  color: var(--color-red);
-}
-
-.blog-tag[data-tag="display"] {
-  color: #2056a5;
-}
-
-.blog-tag[data-tag="notes"] {
-  color: #eaa63d;
-}
-
 .blog-filters button {
   min-height: 1.75rem;
   padding: 0.25rem 0;
@@ -313,7 +301,11 @@ a.blog-tag:hover {
   font-weight: 600;
 }
 
-.blog-post-title a,
+.blog-post-title a {
+  color: var(--color-black);
+  text-decoration: none;
+}
+
 .blog-back a {
   color: var(--color-black);
   text-underline-offset: 0.18em;
