@@ -124,8 +124,7 @@ body {
 }
 
 .singapore-clock time {
-  color: var(--color-black);
-  font-weight: 600;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -193,7 +192,7 @@ body {
   margin-bottom: 0;
   font-size: 0.7rem;
   color: var(--color-grey);
-  text-align: center;
+  text-align: left;
   line-height: 1.4;
 }
 
