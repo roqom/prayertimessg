@@ -106,13 +106,12 @@ body {
 
 .date-line {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.5;
 }
 
 .date-line + .date-line {
   margin-top: 0.05rem;
-  font-size: 0.95rem;
   color: var(--color-grey);
 }
 
@@ -591,7 +590,8 @@ a.blog-tag:hover {
   }
 
   .subtitle {
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 3.75vw, 0.85rem);
+    letter-spacing: normal;
   }
 
   .card {
@@ -604,10 +604,6 @@ a.blog-tag:hover {
   }
 
   .date-line {
-    font-size: 0.95rem;
-  }
-
-  .date-line + .date-line {
     font-size: 0.875rem;
   }
 
@@ -736,10 +732,6 @@ a.blog-tag:hover {
   }
 
   .date-line {
-    font-size: 1.1rem;
-  }
-
-  .date-line + .date-line {
     font-size: 1rem;
   }
 
