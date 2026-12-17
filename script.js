@@ -1,4 +1,4 @@
-const API_URL = 'https://api.prayertimes.sg/api/v1/prayer-times/today';
+const API_URL = 'https://api.prayertimes.sg/api/v1/prayer-times';
 const SINGAPORE_TIME_ZONE = 'Asia/Singapore';
 const singaporeDateFormat = new Intl.DateTimeFormat('sv-SE', {
   timeZone: SINGAPORE_TIME_ZONE,
@@ -46,14 +46,21 @@ function updateSingaporeClock() {
   singaporeClockTimer = setTimeout(updateSingaporeClock, MILLISECONDS_PER_MINUTE - elapsedInMinute);
 }
 
-async function fetchPrayerTimes(date, forceRefresh) {
-  // Normal load: use cache for fast repeat visits throughout the day
-  // Date-change refresh: add date parameter to bypass Firefox cache at midnight
-  // Uses daily cache-bust (same URL all day) instead of timestamp for better caching
-  const url = forceRefresh ? `${API_URL}?d=${date}` : API_URL;
-  const res = await fetch(url);
+async function fetchPrayerTimes(date, signal) {
+  // Request the Singapore date explicitly so each day has its own cache entry.
+  const res = await fetch(`${API_URL}?date=${date}`, { signal, cache: 'no-cache' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  const times = data?.times_ampm || data?.times;
+  if (data?.date !== date || typeof data.friendly_date !== 'string' || !data.friendly_date ||
+      typeof data.hijri_date !== 'string' || !data.hijri_date ||
+      !PRAYER_ORDER.every(({ key }) => {
+        const time = times?.[key];
+        return typeof time === 'string' && /^\d{1,2}:\d{2}(?:\s+(?:AM|PM))?$/i.test(time);
+      })) {
+    throw new Error(`Invalid prayer times for ${date}`);
+  }
+  return data;
 }
 
 function renderDates(data) {
@@ -61,7 +68,7 @@ function renderDates(data) {
   const gregorianEl = document.getElementById('gregorian-date');
   if (hijriEl) hijriEl.textContent = data.hijri_date;
   if (gregorianEl) {
-    const timetableDate = data.date ? new Date(`${data.date}T00:00:00+08:00`) : new Date();
+    const timetableDate = new Date(`${data.date}T00:00:00+08:00`);
     const dayName = singaporeWeekdayFormat.format(timetableDate);
     gregorianEl.textContent = `${dayName}, ${data.friendly_date}`;
   }
@@ -103,11 +110,9 @@ function showError(message) {
   if (list) list.innerHTML = '';
 }
 
-let lastRequestedDate;
-
-function hasDateChanged() {
-  return singaporeDate() !== lastRequestedDate;
-}
+let displayedDate;
+let pendingRequest;
+let midnightTimer;
 
 function getMillisecondsUntilMidnight() {
   const now = new Date();
@@ -117,74 +122,72 @@ function getMillisecondsUntilMidnight() {
 }
 
 function scheduleMidnightRefresh() {
-  const msUntilMidnight = getMillisecondsUntilMidnight();
-  setTimeout(() => {
-    if (hasDateChanged()) init(true);
-    scheduleMidnightRefresh(); // Schedule next refresh
-  }, msUntilMidnight);
+  clearTimeout(midnightTimer);
+  midnightTimer = setTimeout(() => {
+    refreshPrayerTimes();
+    scheduleMidnightRefresh();
+  }, getMillisecondsUntilMidnight());
 }
 
-// Periodic date check - works even in background tabs
-function startDateCheckInterval() {
-  setInterval(() => {
-    if (hasDateChanged()) {
-      init(true); // Force refresh when date changed (cache-busting for Firefox)
-    }
-  }, 60000); // Check every minute
-}
+async function refreshPrayerTimes() {
+  const date = singaporeDate();
+  if (date === displayedDate || date === pendingRequest?.date) return;
 
-async function init(forceRefresh = false) {
-  const requestedDate = singaporeDate();
-  lastRequestedDate = requestedDate;
+  pendingRequest?.controller.abort();
+  const controller = new AbortController();
+  const request = { date, controller };
+  pendingRequest = request;
+  displayedDate = undefined;
   showLoading();
+
+  const timeout = setTimeout(() => controller.abort(), 10_000);
   try {
-    const data = await fetchPrayerTimes(requestedDate, forceRefresh);
-    if (requestedDate !== lastRequestedDate) return;
+    const data = await fetchPrayerTimes(date, controller.signal);
+    if (pendingRequest !== request || date !== singaporeDate()) return;
+
     renderDates(data);
     renderPrayerTimes(data);
+    displayedDate = date;
+    document.querySelector('.card .server-hint')?.remove();
   } catch {
-    if (requestedDate !== lastRequestedDate) return;
-    const msg = window.location.protocol === 'file:'
-      ? 'Open via a local server (see below), not as a file.'
-      : 'Check your connection and refresh.';
-    showError(msg);
-    
-    const card = document.querySelector('.card');
-    if (card && !card.querySelector('.server-hint')) {
-      const hint = document.createElement('p');
-      hint.className = 'server-hint';
-      hint.innerHTML = 'Run <code>python3 -m http.server 3000</code> or <code>npx serve</code> in this folder, then open <code>http://localhost:3000</code>';
-      card.appendChild(hint);
+    if (pendingRequest !== request || date !== singaporeDate()) return;
+
+    if (window.location.protocol === 'file:') {
+      showError('Open via a local server (see below).');
+      const card = document.querySelector('.card');
+      if (card && !card.querySelector('.server-hint')) {
+        const hint = document.createElement('p');
+        hint.className = 'server-hint';
+        hint.innerHTML = 'Run <code>python3 -m http.server 3000</code> or <code>npx serve</code> in this folder, then open <code>http://localhost:3000</code>';
+        card.appendChild(hint);
+      }
+    } else {
+      showError('Check your connection. Retrying automatically.');
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (pendingRequest === request) {
+      pendingRequest = undefined;
+      if (date !== singaporeDate()) refreshPrayerTimes();
     }
   }
 }
 
-// Initial load
-updateSingaporeClock();
-window.addEventListener('pageshow', updateSingaporeClock);
-init();
+function resumeHomepage() {
+  updateSingaporeClock();
+  refreshPrayerTimes();
+  scheduleMidnightRefresh();
+}
 
-// Schedule midnight refresh (for active tabs)
-scheduleMidnightRefresh();
+resumeHomepage();
 
-// Periodic date check (works even in background tabs)
-startDateCheckInterval();
-
-// Track last time tab was visible (for detecting long absences)
-let lastVisibleTime = Date.now();
-
-// Refresh when page becomes visible (more aggressive for mobile reliability)
+// Check after suspension, history restoration, or reconnecting to the network.
+window.addEventListener('pageshow', resumeHomepage);
+window.addEventListener('focus', resumeHomepage);
+window.addEventListener('online', refreshPrayerTimes);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
-    updateSingaporeClock();
-    const timeSinceLastVisible = Date.now() - lastVisibleTime;
-    
-    // Refresh if: away for more than 5 minutes OR date changed
-    // This catches mobile tab restore and bfcache edge cases
-    if (timeSinceLastVisible > 300000 || hasDateChanged()) {
-      init(true); // Force refresh with cache-busting
-    }
-    
-    lastVisibleTime = Date.now();
-  }
+  if (!document.hidden) resumeHomepage();
 });
+
+// Catch a missed timer and retry any timetable that failed to load.
+setInterval(refreshPrayerTimes, MILLISECONDS_PER_MINUTE);
