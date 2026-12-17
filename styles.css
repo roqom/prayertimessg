@@ -303,7 +303,8 @@ a.blog-tag:hover {
 
 .blog-post-title a {
   color: var(--color-black);
-  text-decoration: none;
+  text-decoration: underline solid #D6D6D6 1.5px;
+  text-underline-offset: 0.18em;
 }
 
 .blog-back a {
