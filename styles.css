@@ -116,6 +116,19 @@ body {
   color: var(--color-grey);
 }
 
+.singapore-clock {
+  margin: 0.3rem 0 0;
+  color: var(--color-grey);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.singapore-clock time {
+  color: var(--color-black);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Prayer list */
 .prayer-list {
   list-style: none;
