@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 / 1448H - 1449H | PrayerTimesSG</title>
+<meta name="description" content="Singapore's prayer timetable, Islamic calendar &amp; key events, and public &amp; school holidays">
+<!--
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<link rel="stylesheet" href="/styles.css?v=20261218">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #000;
+    --muted: #747474;
+    --accent: #f04642;
+    --accent-ink: #ae302d;
+    --pine: #1c5540;
+    --rule: rgba(116, 116, 116, .2);
+    --background: #f3f2f7;
+    --font: Inter, system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    padding: 0 0 5rem;
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.4;
+  }
+  .page { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+  header { padding-top: clamp(2rem, 6vw, 3rem); }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.625rem, 4.5vw, 2.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  .title-accent { color: var(--accent); }
+  header p { margin-top: .5rem; color: #6b6b6b; font-size: .95rem; letter-spacing: .01em; }
+  header { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
+  header > nav { margin-top: 2.25rem; }
+  .date-indexes { margin-top: 1rem; }
+  .date-indexes summary {
+    width: fit-content;
+    min-height: 2.25rem;
+    padding-block: .5rem;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .date-indexes summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .date-indexes nav { margin-bottom: .75rem; }
+  .index-heading { font-size: .875rem; letter-spacing: 0; }
+  .index-links { margin: .4rem 0 0; padding: 0; list-style: none; }
+  .month-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+  .date-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    column-gap: 1.5rem;
+  }
+  a { color: var(--ink); text-underline-offset: .2em; }
+  header nav a {
+    display: grid;
+    min-height: 2rem;
+    align-items: center;
+    text-decoration: none;
+    font-size: .875rem;
+  }
+  header nav a:hover, header nav a:focus-visible { text-decoration: underline; }
+  .month-links a { min-width: 2rem; color: #6b6b6b; }
+  .date-links a {
+    grid-template-columns: 3.5rem 1fr;
+    align-items: baseline;
+    padding-block: .3rem;
+  }
+  .date-links time { color: #6b6b6b; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  main { padding-top: 2.75rem; }
+  main section + section { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  main section, tbody tr { scroll-margin-top: .75rem; }
+  .month-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .65rem;
+    margin-bottom: 1.4rem;
+  }
+  h2 { font-size: clamp(1.35rem, 3.5vw, 1.85rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .15em 1em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: .75rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .timetable-scroll { position: relative; overflow-x: auto; }
+  table {
+    width: 100%;
+    min-width: 54rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: .875rem;
+  }
+  col.day, col.date { width: 7%; }
+  col.hijri-col { width: 9%; }
+  col.prayer { width: 7%; }
+  th, td {
+    padding: .35rem .25rem;
+    vertical-align: middle;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th { color: #6b6b6b; font-size: .85em; }
+  tbody tr { height: 3.125rem; }
+  tbody th { font-weight: 600; }
+  tbody tr:last-child > * { border-bottom-color: transparent; }
+  .weekday, .hijri { color: #6b6b6b; }
+  th:first-child, td:first-child { padding-left: 0; text-align: left; }
+  th:last-child, td:last-child { text-align: left; padding-left: .65rem; }
+  .notes { font-size: .8125rem; overflow-wrap: anywhere; }
+  .note { display: block; font-weight: 400; }
+  .public { color: var(--accent-ink); }
+  .islamic { color: var(--pine); }
+  .school, .vacation { color: var(--ink); }
+  abbr[title] { text-decoration: none; }
+  tbody tr:target { background: #e8e7ee; }
+  tbody tr:target:focus-visible { outline: none; }
+  .today-row { background: #fff0f0; }
+  .timetable-sources { padding: 1.5rem 0 2rem; color: #6b6b6b; font-size: .8125rem; text-align: left; }
+  .timetable-sources p + p { margin-top: .4rem; }
+  .back-to-top {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+    font: 400 1.5rem/1 var(--font);
+    text-decoration: none;
+  }
+  .back-to-top:hover { background: #f36764; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 35.99rem) {
+    .month-links { column-gap: .85rem; }
+    main { padding-top: 2.25rem; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="page">
+<header>
+  <h1><span class="title-accent">2027</span> / 1448H - 1449H</h1>
+  <p>Singapore's prayer timetable, Islamic calendar &amp; key events, and public &amp; school holidays</p>
+  <nav aria-labelledby="months-heading">
+    <h2 class="index-heading" id="months-heading">Months</h2>
+    <ul class="index-links month-links">
+      <li><a href="#Jan" aria-label="January">Jan</a></li>
+      <li><a href="#Feb" aria-label="February">Feb</a></li>
+      <li><a href="#Mar" aria-label="March">Mar</a></li>
+      <li><a href="#Apr" aria-label="April">Apr</a></li>
+      <li><a href="#May" aria-label="May">May</a></li>
+      <li><a href="#Jun" aria-label="June">Jun</a></li>
+      <li><a href="#Jul" aria-label="July">Jul</a></li>
+      <li><a href="#Aug" aria-label="August">Aug</a></li>
+      <li><a href="#Sep" aria-label="September">Sep</a></li>
+      <li><a href="#Oct" aria-label="October">Oct</a></li>
+      <li><a href="#Nov" aria-label="November">Nov</a></li>
+      <li><a href="#Dec" aria-label="December">Dec</a></li>
+    </ul>
+  </nav>
+  <div class="date-indexes">
+    <details>
+      <summary id="islamic-index-heading">Key Islamic dates</summary>
+      <nav aria-labelledby="islamic-index-heading">
+        <ul class="index-links date-links">
+          <li><a href="#date-01-06"><time datetime="2027-01-06">06 Jan</time><span>Israk Mikraj</span></a></li>
+      <li><a href="#date-01-24"><time datetime="2027-01-24">24 Jan</time><span>Nisfu Syaaban</span></a></li>
+      <li><a href="#date-02-08"><time datetime="2027-02-08">08 Feb</time><span>First day of Ramadan</span></a></li>
+      <li><a href="#date-02-24"><time datetime="2027-02-24">24 Feb</time><span>Nuzul Al-Quran</span></a></li>
+      <li><a href="#date-03-10"><time datetime="2027-03-10">10 Mar</time><span>Hari Raya Puasa</span></a></li>
+      <li><a href="#date-05-17"><time datetime="2027-05-17">17 May</time><span>Hari Raya Haji</span></a></li>
+      <li><a href="#date-06-06"><time datetime="2027-06-06">06 Jun</time><span>Islamic New Year 1449H</span></a></li>
+      <li><a href="#date-06-15"><time datetime="2027-06-15">15 Jun</time><span>Asyura Day</span></a></li>
+      <li><a href="#date-08-15"><time datetime="2027-08-15">15 Aug</time><span>Maulidur Rasul</span></a></li>
+      <li><a href="#date-12-26"><time datetime="2027-12-26">26 Dec</time><span>Israk Mikraj</span></a></li>
+        </ul>
+      </nav>
+    </details>
+    <details>
+      <summary id="public-index-heading">Public holidays</summary>
+      <nav aria-labelledby="public-index-heading">
+        <ul class="index-links date-links">
+          <li><a href="#date-01-01"><time datetime="2027-01-01">01 Jan</time><span>New Year’s Day</span></a></li>
+      <li><a href="#date-02-06"><time datetime="2027-02-06">06 Feb</time><span>Chinese New Year, day 1</span></a></li>
+      <li><a href="#date-02-07"><time datetime="2027-02-07">07 Feb</time><span>Chinese New Year, day 2</span></a></li>
+      <li><a href="#date-02-08"><time datetime="2027-02-08">08 Feb</time><span>Chinese New Year (observed)</span></a></li>
+      <li><a href="#date-03-10"><time datetime="2027-03-10">10 Mar</time><span>Hari Raya Puasa</span></a></li>
+      <li><a href="#date-03-26"><time datetime="2027-03-26">26 Mar</time><span>Good Friday</span></a></li>
+      <li><a href="#date-05-01"><time datetime="2027-05-01">01 May</time><span>Labour Day</span></a></li>
+      <li><a href="#date-05-17"><time datetime="2027-05-17">17 May</time><span>Hari Raya Haji</span></a></li>
+      <li><a href="#date-05-20"><time datetime="2027-05-20">20 May</time><span>Vesak Day</span></a></li>
+      <li><a href="#date-08-09"><time datetime="2027-08-09">09 Aug</time><span>National Day</span></a></li>
+      <li><a href="#date-10-28"><time datetime="2027-10-28">28 Oct</time><span>Deepavali</span></a></li>
+      <li><a href="#date-12-25"><time datetime="2027-12-25">25 Dec</time><span>Christmas Day</span></a></li>
+        </ul>
+      </nav>
+    </details>
+    <details>
+      <summary id="school-index-heading">School holidays</summary>
+      <nav aria-labelledby="school-index-heading">
+        <ul class="index-links date-links">
+          <li><a href="#date-02-09"><time datetime="2027-02-09">09 Feb</time><span>Chinese New Year (day off in lieu)</span></a></li>
+      <li><a href="#date-03-13"><time datetime="2027-03-13">13 Mar</time><span>School vacation to 21 Mar</span></a></li>
+      <li><a href="#date-05-03"><time datetime="2027-05-03">03 May</time><span>Labour Day (day off in lieu)</span></a></li>
+      <li><a href="#date-05-29"><time datetime="2027-05-29">29 May</time><span>School vacation to 27 Jun</span></a></li>
+      <li><a href="#date-07-05"><time datetime="2027-07-05">05 Jul</time><span>Youth Day (observed)</span></a></li>
+      <li><a href="#date-08-10"><time datetime="2027-08-10">10 Aug</time><span>Day after National Day</span></a></li>
+      <li><a href="#date-09-03"><time datetime="2027-09-03">03 Sep</time><span>Teachers’ Day</span></a></li>
+      <li><a href="#date-09-04"><time datetime="2027-09-04">04 Sep</time><span>School vacation to 12 Sep</span></a></li>
+      <li><a href="#date-10-08"><time datetime="2027-10-08">08 Oct</time><span>Children’s Day (primary schools and primary sections only)</span></a></li>
+      <li><a href="#date-11-20"><time datetime="2027-11-20">20 Nov</time><span>School vacation to 31 Dec · MOE kindergarten, primary and secondary</span></a></li>
+      <li><a href="#date-11-27"><time datetime="2027-11-27">27 Nov</time><span>School vacation to 31 Dec · JC 1, MI 1 and MI 2</span></a></li>
+      <li><a href="#date-12-27"><time datetime="2027-12-27">27 Dec</time><span>Christmas Day (day off in lieu)</span></a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<main>
+<section id="Jan" aria-labelledby="Jan-heading">
+  <div class="month-heading"><h2 id="Jan-heading">January</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Rej</b> Rejab</li><li><b>Sya</b> Syaaban</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="January timetable">
+  <table aria-labelledby="Jan-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-01-01" tabindex="-1"><th scope="row"><time datetime="2027-01-01">01</time></th><td class="hijri"><abbr title="22 Rejab 1448H">22 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:44</td><td>07:08</td><td>13:10</td><td>16:34</td><td>19:10</td><td>20:25</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>New Year’s Day</span></td></tr>
+      <tr id="date-01-02" tabindex="-1"><th scope="row"><time datetime="2027-01-02">02</time></th><td class="hijri"><abbr title="23 Rejab 1448H">23 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:45</td><td>07:08</td><td>13:11</td><td>16:34</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-01-03" tabindex="-1"><th scope="row"><time datetime="2027-01-03">03</time></th><td class="hijri"><abbr title="24 Rejab 1448H">24 Rej</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:45</td><td>07:08</td><td>13:11</td><td>16:35</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-01-04" tabindex="-1"><th scope="row"><time datetime="2027-01-04">04</time></th><td class="hijri"><abbr title="25 Rejab 1448H">25 Rej</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:46</td><td>07:09</td><td>13:11</td><td>16:35</td><td>19:12</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-01-05" tabindex="-1"><th scope="row"><time datetime="2027-01-05">05</time></th><td class="hijri"><abbr title="26 Rejab 1448H">26 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:46</td><td>07:09</td><td>13:12</td><td>16:36</td><td>19:12</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-01-06" tabindex="-1"><th scope="row"><time datetime="2027-01-06">06</time></th><td class="hijri"><abbr title="27 Rejab 1448H">27 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:47</td><td>07:10</td><td>13:12</td><td>16:36</td><td>19:13</td><td>20:27</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Israk Mikraj</span></td></tr>
+      <tr id="date-01-07" tabindex="-1"><th scope="row"><time datetime="2027-01-07">07</time></th><td class="hijri"><abbr title="28 Rejab 1448H">28 Rej</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:47</td><td>07:10</td><td>13:13</td><td>16:36</td><td>19:13</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-01-08" tabindex="-1"><th scope="row"><time datetime="2027-01-08">08</time></th><td class="hijri"><abbr title="29 Rejab 1448H">29 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:48</td><td>07:11</td><td>13:13</td><td>16:37</td><td>19:14</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-01-09" tabindex="-1"><th scope="row"><time datetime="2027-01-09">09</time></th><td class="hijri"><abbr title="30 Rejab 1448H">30 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:48</td><td>07:11</td><td>13:14</td><td>16:37</td><td>19:14</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-01-10" tabindex="-1"><th scope="row"><time datetime="2027-01-10">10</time></th><td class="hijri"><abbr title="1 Syaaban 1448H">01 Sya</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:49</td><td>07:11</td><td>13:14</td><td>16:38</td><td>19:15</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-01-11" tabindex="-1"><th scope="row"><time datetime="2027-01-11">11</time></th><td class="hijri"><abbr title="2 Syaaban 1448H">02 Sya</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:49</td><td>07:12</td><td>13:14</td><td>16:38</td><td>19:15</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-01-12" tabindex="-1"><th scope="row"><time datetime="2027-01-12">12</time></th><td class="hijri"><abbr title="3 Syaaban 1448H">03 Sya</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:50</td><td>07:12</td><td>13:15</td><td>16:38</td><td>19:15</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-01-13" tabindex="-1"><th scope="row"><time datetime="2027-01-13">13</time></th><td class="hijri"><abbr title="4 Syaaban 1448H">04 Sya</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:50</td><td>07:12</td><td>13:15</td><td>16:38</td><td>19:16</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-01-14" tabindex="-1"><th scope="row"><time datetime="2027-01-14">14</time></th><td class="hijri"><abbr title="5 Syaaban 1448H">05 Sya</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:50</td><td>07:13</td><td>13:16</td><td>16:39</td><td>19:16</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-01-15" tabindex="-1"><th scope="row"><time datetime="2027-01-15">15</time></th><td class="hijri"><abbr title="6 Syaaban 1448H">06 Sya</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:51</td><td>07:13</td><td>13:16</td><td>16:39</td><td>19:16</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-01-16" tabindex="-1"><th scope="row"><time datetime="2027-01-16">16</time></th><td class="hijri"><abbr title="7 Syaaban 1448H">07 Sya</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:51</td><td>07:14</td><td>13:16</td><td>16:39</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-01-17" tabindex="-1"><th scope="row"><time datetime="2027-01-17">17</time></th><td class="hijri"><abbr title="8 Syaaban 1448H">08 Sya</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:52</td><td>07:14</td><td>13:17</td><td>16:40</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-01-18" tabindex="-1"><th scope="row"><time datetime="2027-01-18">18</time></th><td class="hijri"><abbr title="9 Syaaban 1448H">09 Sya</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:52</td><td>07:14</td><td>13:17</td><td>16:40</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-01-19" tabindex="-1"><th scope="row"><time datetime="2027-01-19">19</time></th><td class="hijri"><abbr title="10 Syaaban 1448H">10 Sya</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:53</td><td>07:14</td><td>13:17</td><td>16:40</td><td>19:18</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-01-20" tabindex="-1"><th scope="row"><time datetime="2027-01-20">20</time></th><td class="hijri"><abbr title="11 Syaaban 1448H">11 Sya</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:53</td><td>07:15</td><td>13:17</td><td>16:40</td><td>19:18</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-01-21" tabindex="-1"><th scope="row"><time datetime="2027-01-21">21</time></th><td class="hijri"><abbr title="12 Syaaban 1448H">12 Sya</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:53</td><td>07:15</td><td>13:18</td><td>16:40</td><td>19:18</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-01-22" tabindex="-1"><th scope="row"><time datetime="2027-01-22">22</time></th><td class="hijri"><abbr title="13 Syaaban 1448H">13 Sya</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:54</td><td>07:15</td><td>13:18</td><td>16:41</td><td>19:19</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-23" tabindex="-1"><th scope="row"><time datetime="2027-01-23">23</time></th><td class="hijri"><abbr title="14 Syaaban 1448H">14 Sya</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:54</td><td>07:15</td><td>13:18</td><td>16:41</td><td>19:19</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-24" tabindex="-1"><th scope="row"><time datetime="2027-01-24">24</time></th><td class="hijri"><abbr title="15 Syaaban 1448H">15 Sya</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:54</td><td>07:16</td><td>13:18</td><td>16:41</td><td>19:19</td><td>20:32</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Nisfu Syaaban</span></td></tr>
+      <tr id="date-01-25" tabindex="-1"><th scope="row"><time datetime="2027-01-25">25</time></th><td class="hijri"><abbr title="16 Syaaban 1448H">16 Sya</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:55</td><td>07:16</td><td>13:19</td><td>16:41</td><td>19:19</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-26" tabindex="-1"><th scope="row"><time datetime="2027-01-26">26</time></th><td class="hijri"><abbr title="17 Syaaban 1448H">17 Sya</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:55</td><td>07:16</td><td>13:19</td><td>16:41</td><td>19:20</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-27" tabindex="-1"><th scope="row"><time datetime="2027-01-27">27</time></th><td class="hijri"><abbr title="18 Syaaban 1448H">18 Sya</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:55</td><td>07:16</td><td>13:19</td><td>16:41</td><td>19:20</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-28" tabindex="-1"><th scope="row"><time datetime="2027-01-28">28</time></th><td class="hijri"><abbr title="19 Syaaban 1448H">19 Sya</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:56</td><td>07:16</td><td>13:19</td><td>16:41</td><td>19:20</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-29" tabindex="-1"><th scope="row"><time datetime="2027-01-29">29</time></th><td class="hijri"><abbr title="20 Syaaban 1448H">20 Sya</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:56</td><td>07:17</td><td>13:19</td><td>16:41</td><td>19:20</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-01-30" tabindex="-1"><th scope="row"><time datetime="2027-01-30">30</time></th><td class="hijri"><abbr title="21 Syaaban 1448H">21 Sya</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:56</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:20</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-01-31" tabindex="-1"><th scope="row"><time datetime="2027-01-31">31</time></th><td class="hijri"><abbr title="22 Syaaban 1448H">22 Sya</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:56</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Feb" aria-labelledby="Feb-heading">
+  <div class="month-heading"><h2 id="Feb-heading">February</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Sya</b> Syaaban</li><li><b>Ram</b> Ramadan</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="February timetable">
+  <table aria-labelledby="Feb-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-02-01" tabindex="-1"><th scope="row"><time datetime="2027-02-01">01</time></th><td class="hijri"><abbr title="23 Syaaban 1448H">23 Sya</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:57</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-02-02" tabindex="-1"><th scope="row"><time datetime="2027-02-02">02</time></th><td class="hijri"><abbr title="24 Syaaban 1448H">24 Sya</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:57</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-02-03" tabindex="-1"><th scope="row"><time datetime="2027-02-03">03</time></th><td class="hijri"><abbr title="25 Syaaban 1448H">25 Sya</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:57</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-02-04" tabindex="-1"><th scope="row"><time datetime="2027-02-04">04</time></th><td class="hijri"><abbr title="26 Syaaban 1448H">26 Sya</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:57</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-02-05" tabindex="-1"><th scope="row"><time datetime="2027-02-05">05</time></th><td class="hijri"><abbr title="27 Syaaban 1448H">27 Sya</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:41</td><td>19:21</td><td>20:33</td><td class="notes"></td></tr>
+      <tr id="date-02-06" tabindex="-1"><th scope="row"><time datetime="2027-02-06">06</time></th><td class="hijri"><abbr title="28 Syaaban 1448H">28 Sya</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:40</td><td>19:21</td><td>20:33</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Chinese New Year, day 1</span></td></tr>
+      <tr id="date-02-07" tabindex="-1"><th scope="row"><time datetime="2027-02-07">07</time></th><td class="hijri"><abbr title="29 Syaaban 1448H">29 Sya</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:40</td><td>19:21</td><td>20:33</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Chinese New Year, day 2</span></td></tr>
+      <tr id="date-02-08" tabindex="-1"><th scope="row"><time datetime="2027-02-08">08</time></th><td class="hijri"><abbr title="1 Ramadan 1448H">01 Ram</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:40</td><td>19:23</td><td>20:33</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Chinese New Year (observed)</span><span class="note islamic"><span class="sr-only">Islamic event. </span>First day of Ramadan</span></td></tr>
+      <tr id="date-02-09" tabindex="-1"><th scope="row"><time datetime="2027-02-09">09</time></th><td class="hijri"><abbr title="2 Ramadan 1448H">02 Ram</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:40</td><td>19:23</td><td>20:32</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>School day off <span aria-hidden="true">·</span> Chinese New Year in lieu</span></td></tr>
+      <tr id="date-02-10" tabindex="-1"><th scope="row"><time datetime="2027-02-10">10</time></th><td class="hijri"><abbr title="3 Ramadan 1448H">03 Ram</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:40</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-11" tabindex="-1"><th scope="row"><time datetime="2027-02-11">11</time></th><td class="hijri"><abbr title="4 Ramadan 1448H">04 Ram</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:39</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-12" tabindex="-1"><th scope="row"><time datetime="2027-02-12">12</time></th><td class="hijri"><abbr title="5 Ramadan 1448H">05 Ram</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:39</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-13" tabindex="-1"><th scope="row"><time datetime="2027-02-13">13</time></th><td class="hijri"><abbr title="6 Ramadan 1448H">06 Ram</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:39</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-14" tabindex="-1"><th scope="row"><time datetime="2027-02-14">14</time></th><td class="hijri"><abbr title="7 Ramadan 1448H">07 Ram</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:38</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-15" tabindex="-1"><th scope="row"><time datetime="2027-02-15">15</time></th><td class="hijri"><abbr title="8 Ramadan 1448H">08 Ram</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:38</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-16" tabindex="-1"><th scope="row"><time datetime="2027-02-16">16</time></th><td class="hijri"><abbr title="9 Ramadan 1448H">09 Ram</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:38</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-17" tabindex="-1"><th scope="row"><time datetime="2027-02-17">17</time></th><td class="hijri"><abbr title="10 Ramadan 1448H">10 Ram</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:37</td><td>19:23</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-18" tabindex="-1"><th scope="row"><time datetime="2027-02-18">18</time></th><td class="hijri"><abbr title="11 Ramadan 1448H">11 Ram</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:37</td><td>19:22</td><td>20:32</td><td class="notes"></td></tr>
+      <tr id="date-02-19" tabindex="-1"><th scope="row"><time datetime="2027-02-19">19</time></th><td class="hijri"><abbr title="12 Ramadan 1448H">12 Ram</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:58</td><td>07:17</td><td>13:20</td><td>16:36</td><td>19:22</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-02-20" tabindex="-1"><th scope="row"><time datetime="2027-02-20">20</time></th><td class="hijri"><abbr title="13 Ramadan 1448H">13 Ram</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:58</td><td>07:16</td><td>13:20</td><td>16:36</td><td>19:22</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-02-21" tabindex="-1"><th scope="row"><time datetime="2027-02-21">21</time></th><td class="hijri"><abbr title="14 Ramadan 1448H">14 Ram</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:58</td><td>07:16</td><td>13:20</td><td>16:36</td><td>19:22</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-02-22" tabindex="-1"><th scope="row"><time datetime="2027-02-22">22</time></th><td class="hijri"><abbr title="15 Ramadan 1448H">15 Ram</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:58</td><td>07:16</td><td>13:20</td><td>16:35</td><td>19:22</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-02-23" tabindex="-1"><th scope="row"><time datetime="2027-02-23">23</time></th><td class="hijri"><abbr title="16 Ramadan 1448H">16 Ram</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:58</td><td>07:16</td><td>13:20</td><td>16:35</td><td>19:22</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-02-24" tabindex="-1"><th scope="row"><time datetime="2027-02-24">24</time></th><td class="hijri"><abbr title="17 Ramadan 1448H">17 Ram</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:58</td><td>07:16</td><td>13:19</td><td>16:34</td><td>19:22</td><td>20:30</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Nuzul Al-Quran</span></td></tr>
+      <tr id="date-02-25" tabindex="-1"><th scope="row"><time datetime="2027-02-25">25</time></th><td class="hijri"><abbr title="18 Ramadan 1448H">18 Ram</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:58</td><td>07:16</td><td>13:19</td><td>16:33</td><td>19:22</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-02-26" tabindex="-1"><th scope="row"><time datetime="2027-02-26">26</time></th><td class="hijri"><abbr title="19 Ramadan 1448H">19 Ram</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:58</td><td>07:15</td><td>13:19</td><td>16:33</td><td>19:22</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-02-27" tabindex="-1"><th scope="row"><time datetime="2027-02-27">27</time></th><td class="hijri"><abbr title="20 Ramadan 1448H">20 Ram</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:58</td><td>07:15</td><td>13:19</td><td>16:32</td><td>19:21</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-02-28" tabindex="-1"><th scope="row"><time datetime="2027-02-28">28</time></th><td class="hijri"><abbr title="21 Ramadan 1448H">21 Ram</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:58</td><td>07:15</td><td>13:19</td><td>16:32</td><td>19:21</td><td>20:30</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Mar" aria-labelledby="Mar-heading">
+  <div class="month-heading"><h2 id="Mar-heading">March</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Ram</b> Ramadan</li><li><b>Syw</b> Syawal</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="March timetable">
+  <table aria-labelledby="Mar-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-03-01" tabindex="-1"><th scope="row"><time datetime="2027-03-01">01</time></th><td class="hijri"><abbr title="22 Ramadan 1448H">22 Ram</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:57</td><td>07:15</td><td>13:19</td><td>16:31</td><td>19:21</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-03-02" tabindex="-1"><th scope="row"><time datetime="2027-03-02">02</time></th><td class="hijri"><abbr title="23 Ramadan 1448H">23 Ram</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:57</td><td>07:15</td><td>13:18</td><td>16:30</td><td>19:21</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-03-03" tabindex="-1"><th scope="row"><time datetime="2027-03-03">03</time></th><td class="hijri"><abbr title="24 Ramadan 1448H">24 Ram</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:57</td><td>07:14</td><td>13:18</td><td>16:30</td><td>19:21</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-03-04" tabindex="-1"><th scope="row"><time datetime="2027-03-04">04</time></th><td class="hijri"><abbr title="25 Ramadan 1448H">25 Ram</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:57</td><td>07:14</td><td>13:18</td><td>16:29</td><td>19:21</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-03-05" tabindex="-1"><th scope="row"><time datetime="2027-03-05">05</time></th><td class="hijri"><abbr title="26 Ramadan 1448H">26 Ram</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:57</td><td>07:14</td><td>13:18</td><td>16:28</td><td>19:20</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-03-06" tabindex="-1"><th scope="row"><time datetime="2027-03-06">06</time></th><td class="hijri"><abbr title="27 Ramadan 1448H">27 Ram</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:56</td><td>07:13</td><td>13:17</td><td>16:27</td><td>19:20</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-03-07" tabindex="-1"><th scope="row"><time datetime="2027-03-07">07</time></th><td class="hijri"><abbr title="28 Ramadan 1448H">28 Ram</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:56</td><td>07:13</td><td>13:17</td><td>16:27</td><td>19:20</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-03-08" tabindex="-1"><th scope="row"><time datetime="2027-03-08">08</time></th><td class="hijri"><abbr title="29 Ramadan 1448H">29 Ram</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:56</td><td>07:13</td><td>13:17</td><td>16:26</td><td>19:20</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-03-09" tabindex="-1"><th scope="row"><time datetime="2027-03-09">09</time></th><td class="hijri"><abbr title="30 Ramadan 1448H">30 Ram</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:56</td><td>07:13</td><td>13:17</td><td>16:25</td><td>19:20</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-03-10" tabindex="-1"><th scope="row"><time datetime="2027-03-10">10</time></th><td class="hijri"><abbr title="1 Syawal 1448H">01 Syw</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:56</td><td>07:12</td><td>13:16</td><td>16:24</td><td>19:18</td><td>20:27</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Hari Raya Puasa</span></td></tr>
+      <tr id="date-03-11" tabindex="-1"><th scope="row"><time datetime="2027-03-11">11</time></th><td class="hijri"><abbr title="2 Syawal 1448H">02 Syw</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:55</td><td>07:12</td><td>13:16</td><td>16:23</td><td>19:18</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-03-12" tabindex="-1"><th scope="row"><time datetime="2027-03-12">12</time></th><td class="hijri"><abbr title="3 Syawal 1448H">03 Syw</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:55</td><td>07:12</td><td>13:16</td><td>16:22</td><td>19:18</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-03-13" tabindex="-1"><th scope="row"><time datetime="2027-03-13">13</time></th><td class="hijri"><abbr title="4 Syawal 1448H">04 Syw</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:55</td><td>07:11</td><td>13:16</td><td>16:22</td><td>19:18</td><td>20:26</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 13–21 Mar</span></td></tr>
+      <tr id="date-03-14" tabindex="-1"><th scope="row"><time datetime="2027-03-14">14</time></th><td class="hijri"><abbr title="5 Syawal 1448H">05 Syw</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:54</td><td>07:11</td><td>13:15</td><td>16:21</td><td>19:17</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-03-15" tabindex="-1"><th scope="row"><time datetime="2027-03-15">15</time></th><td class="hijri"><abbr title="6 Syawal 1448H">06 Syw</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:54</td><td>07:11</td><td>13:15</td><td>16:20</td><td>19:17</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-03-16" tabindex="-1"><th scope="row"><time datetime="2027-03-16">16</time></th><td class="hijri"><abbr title="7 Syawal 1448H">07 Syw</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:54</td><td>07:11</td><td>13:15</td><td>16:19</td><td>19:17</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-03-17" tabindex="-1"><th scope="row"><time datetime="2027-03-17">17</time></th><td class="hijri"><abbr title="8 Syawal 1448H">08 Syw</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:54</td><td>07:10</td><td>13:15</td><td>16:18</td><td>19:17</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-03-18" tabindex="-1"><th scope="row"><time datetime="2027-03-18">18</time></th><td class="hijri"><abbr title="9 Syawal 1448H">09 Syw</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:53</td><td>07:10</td><td>13:14</td><td>16:17</td><td>19:16</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-03-19" tabindex="-1"><th scope="row"><time datetime="2027-03-19">19</time></th><td class="hijri"><abbr title="10 Syawal 1448H">10 Syw</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:53</td><td>07:10</td><td>13:14</td><td>16:16</td><td>19:16</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-03-20" tabindex="-1"><th scope="row"><time datetime="2027-03-20">20</time></th><td class="hijri"><abbr title="11 Syawal 1448H">11 Syw</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:53</td><td>07:09</td><td>13:14</td><td>16:15</td><td>19:16</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-03-21" tabindex="-1"><th scope="row"><time datetime="2027-03-21">21</time></th><td class="hijri"><abbr title="12 Syawal 1448H">12 Syw</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:52</td><td>07:09</td><td>13:13</td><td>16:14</td><td>19:16</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-03-22" tabindex="-1"><th scope="row"><time datetime="2027-03-22">22</time></th><td class="hijri"><abbr title="13 Syawal 1448H">13 Syw</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:52</td><td>07:09</td><td>13:13</td><td>16:13</td><td>19:15</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-03-23" tabindex="-1"><th scope="row"><time datetime="2027-03-23">23</time></th><td class="hijri"><abbr title="14 Syawal 1448H">14 Syw</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:51</td><td>07:08</td><td>13:13</td><td>16:12</td><td>19:15</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-03-24" tabindex="-1"><th scope="row"><time datetime="2027-03-24">24</time></th><td class="hijri"><abbr title="15 Syawal 1448H">15 Syw</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:51</td><td>07:08</td><td>13:12</td><td>16:12</td><td>19:15</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-03-25" tabindex="-1"><th scope="row"><time datetime="2027-03-25">25</time></th><td class="hijri"><abbr title="16 Syawal 1448H">16 Syw</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:51</td><td>07:08</td><td>13:12</td><td>16:13</td><td>19:15</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-03-26" tabindex="-1"><th scope="row"><time datetime="2027-03-26">26</time></th><td class="hijri"><abbr title="17 Syawal 1448H">17 Syw</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:50</td><td>07:07</td><td>13:12</td><td>16:13</td><td>19:14</td><td>20:23</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Good Friday</span></td></tr>
+      <tr id="date-03-27" tabindex="-1"><th scope="row"><time datetime="2027-03-27">27</time></th><td class="hijri"><abbr title="18 Syawal 1448H">18 Syw</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:50</td><td>07:07</td><td>13:12</td><td>16:14</td><td>19:14</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-03-28" tabindex="-1"><th scope="row"><time datetime="2027-03-28">28</time></th><td class="hijri"><abbr title="19 Syawal 1448H">19 Syw</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:50</td><td>07:07</td><td>13:11</td><td>16:14</td><td>19:14</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-03-29" tabindex="-1"><th scope="row"><time datetime="2027-03-29">29</time></th><td class="hijri"><abbr title="20 Syawal 1448H">20 Syw</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:49</td><td>07:06</td><td>13:11</td><td>16:15</td><td>19:14</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-03-30" tabindex="-1"><th scope="row"><time datetime="2027-03-30">30</time></th><td class="hijri"><abbr title="21 Syawal 1448H">21 Syw</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:49</td><td>07:06</td><td>13:11</td><td>16:15</td><td>19:13</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-03-31" tabindex="-1"><th scope="row"><time datetime="2027-03-31">31</time></th><td class="hijri"><abbr title="22 Syawal 1448H">22 Syw</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:49</td><td>07:06</td><td>13:10</td><td>16:15</td><td>19:13</td><td>20:22</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Apr" aria-labelledby="Apr-heading">
+  <div class="month-heading"><h2 id="Apr-heading">April</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Syw</b> Syawal</li><li><b>Zkd</b> Zulkaedah</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="April timetable">
+  <table aria-labelledby="Apr-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-04-01" tabindex="-1"><th scope="row"><time datetime="2027-04-01">01</time></th><td class="hijri"><abbr title="23 Syawal 1448H">23 Syw</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:48</td><td>07:05</td><td>13:10</td><td>16:16</td><td>19:13</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-04-02" tabindex="-1"><th scope="row"><time datetime="2027-04-02">02</time></th><td class="hijri"><abbr title="24 Syawal 1448H">24 Syw</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:48</td><td>07:05</td><td>13:10</td><td>16:16</td><td>19:12</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-03" tabindex="-1"><th scope="row"><time datetime="2027-04-03">03</time></th><td class="hijri"><abbr title="25 Syawal 1448H">25 Syw</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:47</td><td>07:05</td><td>13:09</td><td>16:16</td><td>19:12</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-04" tabindex="-1"><th scope="row"><time datetime="2027-04-04">04</time></th><td class="hijri"><abbr title="26 Syawal 1448H">26 Syw</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:47</td><td>07:04</td><td>13:09</td><td>16:17</td><td>19:12</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-05" tabindex="-1"><th scope="row"><time datetime="2027-04-05">05</time></th><td class="hijri"><abbr title="27 Syawal 1448H">27 Syw</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:47</td><td>07:04</td><td>13:09</td><td>16:17</td><td>19:12</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-06" tabindex="-1"><th scope="row"><time datetime="2027-04-06">06</time></th><td class="hijri"><abbr title="28 Syawal 1448H">28 Syw</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:46</td><td>07:04</td><td>13:09</td><td>16:17</td><td>19:11</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-07" tabindex="-1"><th scope="row"><time datetime="2027-04-07">07</time></th><td class="hijri"><abbr title="29 Syawal 1448H">29 Syw</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:46</td><td>07:03</td><td>13:08</td><td>16:18</td><td>19:11</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-04-08" tabindex="-1"><th scope="row"><time datetime="2027-04-08">08</time></th><td class="hijri"><abbr title="30 Syawal 1448H">30 Syw</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:46</td><td>07:03</td><td>13:08</td><td>16:18</td><td>19:11</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-09" tabindex="-1"><th scope="row"><time datetime="2027-04-09">09</time></th><td class="hijri"><abbr title="1 Zulkaedah 1448H">01 Zkd</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:45</td><td>07:03</td><td>13:08</td><td>16:18</td><td>19:11</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-10" tabindex="-1"><th scope="row"><time datetime="2027-04-10">10</time></th><td class="hijri"><abbr title="2 Zulkaedah 1448H">02 Zkd</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:45</td><td>07:02</td><td>13:07</td><td>16:18</td><td>19:11</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-11" tabindex="-1"><th scope="row"><time datetime="2027-04-11">11</time></th><td class="hijri"><abbr title="3 Zulkaedah 1448H">03 Zkd</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:44</td><td>07:02</td><td>13:07</td><td>16:19</td><td>19:10</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-12" tabindex="-1"><th scope="row"><time datetime="2027-04-12">12</time></th><td class="hijri"><abbr title="4 Zulkaedah 1448H">04 Zkd</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:44</td><td>07:02</td><td>13:07</td><td>16:19</td><td>19:10</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-13" tabindex="-1"><th scope="row"><time datetime="2027-04-13">13</time></th><td class="hijri"><abbr title="5 Zulkaedah 1448H">05 Zkd</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:44</td><td>07:01</td><td>13:07</td><td>16:19</td><td>19:10</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-04-14" tabindex="-1"><th scope="row"><time datetime="2027-04-14">14</time></th><td class="hijri"><abbr title="6 Zulkaedah 1448H">06 Zkd</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:43</td><td>07:01</td><td>13:06</td><td>16:19</td><td>19:10</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-15" tabindex="-1"><th scope="row"><time datetime="2027-04-15">15</time></th><td class="hijri"><abbr title="7 Zulkaedah 1448H">07 Zkd</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:43</td><td>07:01</td><td>13:06</td><td>16:20</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-16" tabindex="-1"><th scope="row"><time datetime="2027-04-16">16</time></th><td class="hijri"><abbr title="8 Zulkaedah 1448H">08 Zkd</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:43</td><td>07:01</td><td>13:06</td><td>16:20</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-17" tabindex="-1"><th scope="row"><time datetime="2027-04-17">17</time></th><td class="hijri"><abbr title="9 Zulkaedah 1448H">09 Zkd</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:42</td><td>07:00</td><td>13:06</td><td>16:20</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-18" tabindex="-1"><th scope="row"><time datetime="2027-04-18">18</time></th><td class="hijri"><abbr title="10 Zulkaedah 1448H">10 Zkd</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:42</td><td>07:00</td><td>13:06</td><td>16:20</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-19" tabindex="-1"><th scope="row"><time datetime="2027-04-19">19</time></th><td class="hijri"><abbr title="11 Zulkaedah 1448H">11 Zkd</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:41</td><td>07:00</td><td>13:05</td><td>16:20</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-20" tabindex="-1"><th scope="row"><time datetime="2027-04-20">20</time></th><td class="hijri"><abbr title="12 Zulkaedah 1448H">12 Zkd</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:41</td><td>07:00</td><td>13:05</td><td>16:21</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-21" tabindex="-1"><th scope="row"><time datetime="2027-04-21">21</time></th><td class="hijri"><abbr title="13 Zulkaedah 1448H">13 Zkd</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:41</td><td>06:59</td><td>13:05</td><td>16:21</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-22" tabindex="-1"><th scope="row"><time datetime="2027-04-22">22</time></th><td class="hijri"><abbr title="14 Zulkaedah 1448H">14 Zkd</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:40</td><td>06:59</td><td>13:05</td><td>16:21</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-23" tabindex="-1"><th scope="row"><time datetime="2027-04-23">23</time></th><td class="hijri"><abbr title="15 Zulkaedah 1448H">15 Zkd</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:40</td><td>06:59</td><td>13:05</td><td>16:21</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-24" tabindex="-1"><th scope="row"><time datetime="2027-04-24">24</time></th><td class="hijri"><abbr title="16 Zulkaedah 1448H">16 Zkd</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:40</td><td>06:59</td><td>13:04</td><td>16:21</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-25" tabindex="-1"><th scope="row"><time datetime="2027-04-25">25</time></th><td class="hijri"><abbr title="17 Zulkaedah 1448H">17 Zkd</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:39</td><td>06:58</td><td>13:04</td><td>16:22</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-26" tabindex="-1"><th scope="row"><time datetime="2027-04-26">26</time></th><td class="hijri"><abbr title="18 Zulkaedah 1448H">18 Zkd</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:39</td><td>06:58</td><td>13:04</td><td>16:22</td><td>19:08</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-04-27" tabindex="-1"><th scope="row"><time datetime="2027-04-27">27</time></th><td class="hijri"><abbr title="19 Zulkaedah 1448H">19 Zkd</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:39</td><td>06:58</td><td>13:04</td><td>16:22</td><td>19:08</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-04-28" tabindex="-1"><th scope="row"><time datetime="2027-04-28">28</time></th><td class="hijri"><abbr title="20 Zulkaedah 1448H">20 Zkd</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:39</td><td>06:58</td><td>13:04</td><td>16:22</td><td>19:07</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-04-29" tabindex="-1"><th scope="row"><time datetime="2027-04-29">29</time></th><td class="hijri"><abbr title="21 Zulkaedah 1448H">21 Zkd</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:38</td><td>06:58</td><td>13:04</td><td>16:22</td><td>19:07</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-04-30" tabindex="-1"><th scope="row"><time datetime="2027-04-30">30</time></th><td class="hijri"><abbr title="22 Zulkaedah 1448H">22 Zkd</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:38</td><td>06:58</td><td>13:03</td><td>16:22</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="May" aria-labelledby="May-heading">
+  <div class="month-heading"><h2 id="May-heading">May</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Zkd</b> Zulkaedah</li><li><b>Zhj</b> Zulhijjah</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="May timetable">
+  <table aria-labelledby="May-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-05-01" tabindex="-1"><th scope="row"><time datetime="2027-05-01">01</time></th><td class="hijri"><abbr title="23 Zulkaedah 1448H">23 Zkd</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:38</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Labour Day</span></td></tr>
+      <tr id="date-05-02" tabindex="-1"><th scope="row"><time datetime="2027-05-02">02</time></th><td class="hijri"><abbr title="24 Zulkaedah 1448H">24 Zkd</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:37</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-03" tabindex="-1"><th scope="row"><time datetime="2027-05-03">03</time></th><td class="hijri"><abbr title="25 Zulkaedah 1448H">25 Zkd</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:37</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>School day off <span aria-hidden="true">·</span> Labour Day in lieu</span></td></tr>
+      <tr id="date-05-04" tabindex="-1"><th scope="row"><time datetime="2027-05-04">04</time></th><td class="hijri"><abbr title="26 Zulkaedah 1448H">26 Zkd</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:37</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-05" tabindex="-1"><th scope="row"><time datetime="2027-05-05">05</time></th><td class="hijri"><abbr title="27 Zulkaedah 1448H">27 Zkd</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:37</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-06" tabindex="-1"><th scope="row"><time datetime="2027-05-06">06</time></th><td class="hijri"><abbr title="28 Zulkaedah 1448H">28 Zkd</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:36</td><td>06:57</td><td>13:03</td><td>16:23</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-07" tabindex="-1"><th scope="row"><time datetime="2027-05-07">07</time></th><td class="hijri"><abbr title="29 Zulkaedah 1448H">29 Zkd</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:36</td><td>06:57</td><td>13:03</td><td>16:24</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-08" tabindex="-1"><th scope="row"><time datetime="2027-05-08">08</time></th><td class="hijri"><abbr title="1 Zulhijjah 1448H">01 Zhj</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:36</td><td>06:57</td><td>13:03</td><td>16:24</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-09" tabindex="-1"><th scope="row"><time datetime="2027-05-09">09</time></th><td class="hijri"><abbr title="2 Zulhijjah 1448H">02 Zhj</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:36</td><td>06:57</td><td>13:03</td><td>16:24</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-10" tabindex="-1"><th scope="row"><time datetime="2027-05-10">10</time></th><td class="hijri"><abbr title="3 Zulhijjah 1448H">03 Zhj</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:36</td><td>06:57</td><td>13:03</td><td>16:24</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-11" tabindex="-1"><th scope="row"><time datetime="2027-05-11">11</time></th><td class="hijri"><abbr title="4 Zulhijjah 1448H">04 Zhj</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:24</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-12" tabindex="-1"><th scope="row"><time datetime="2027-05-12">12</time></th><td class="hijri"><abbr title="5 Zulhijjah 1448H">05 Zhj</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-05-13" tabindex="-1"><th scope="row"><time datetime="2027-05-13">13</time></th><td class="hijri"><abbr title="6 Zulhijjah 1448H">06 Zhj</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-14" tabindex="-1"><th scope="row"><time datetime="2027-05-14">14</time></th><td class="hijri"><abbr title="7 Zulhijjah 1448H">07 Zhj</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-15" tabindex="-1"><th scope="row"><time datetime="2027-05-15">15</time></th><td class="hijri"><abbr title="8 Zulhijjah 1448H">08 Zhj</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-16" tabindex="-1"><th scope="row"><time datetime="2027-05-16">16</time></th><td class="hijri"><abbr title="9 Zulhijjah 1448H">09 Zhj</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-17" tabindex="-1"><th scope="row"><time datetime="2027-05-17">17</time></th><td class="hijri"><abbr title="10 Zulhijjah 1448H">10 Zhj</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:25</td><td>19:07</td><td>20:20</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Hari Raya Haji</span></td></tr>
+      <tr id="date-05-18" tabindex="-1"><th scope="row"><time datetime="2027-05-18">18</time></th><td class="hijri"><abbr title="11 Zulhijjah 1448H">11 Zhj</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:35</td><td>06:56</td><td>13:03</td><td>16:26</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-19" tabindex="-1"><th scope="row"><time datetime="2027-05-19">19</time></th><td class="hijri"><abbr title="12 Zulhijjah 1448H">12 Zhj</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:34</td><td>06:56</td><td>13:03</td><td>16:26</td><td>19:07</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-05-20" tabindex="-1"><th scope="row"><time datetime="2027-05-20">20</time></th><td class="hijri"><abbr title="13 Zulhijjah 1448H">13 Zhj</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:34</td><td>06:56</td><td>13:03</td><td>16:26</td><td>19:07</td><td>20:21</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Vesak Day</span></td></tr>
+      <tr id="date-05-21" tabindex="-1"><th scope="row"><time datetime="2027-05-21">21</time></th><td class="hijri"><abbr title="14 Zulhijjah 1448H">14 Zhj</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:34</td><td>06:56</td><td>13:03</td><td>16:26</td><td>19:07</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-05-22" tabindex="-1"><th scope="row"><time datetime="2027-05-22">22</time></th><td class="hijri"><abbr title="15 Zulhijjah 1448H">15 Zhj</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:34</td><td>06:57</td><td>13:03</td><td>16:26</td><td>19:07</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-05-23" tabindex="-1"><th scope="row"><time datetime="2027-05-23">23</time></th><td class="hijri"><abbr title="16 Zulhijjah 1448H">16 Zhj</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:34</td><td>06:57</td><td>13:03</td><td>16:27</td><td>19:08</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-05-24" tabindex="-1"><th scope="row"><time datetime="2027-05-24">24</time></th><td class="hijri"><abbr title="17 Zulhijjah 1448H">17 Zhj</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:34</td><td>06:57</td><td>13:03</td><td>16:27</td><td>19:08</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-05-25" tabindex="-1"><th scope="row"><time datetime="2027-05-25">25</time></th><td class="hijri"><abbr title="18 Zulhijjah 1448H">18 Zhj</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:34</td><td>06:57</td><td>13:03</td><td>16:27</td><td>19:08</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-05-26" tabindex="-1"><th scope="row"><time datetime="2027-05-26">26</time></th><td class="hijri"><abbr title="19 Zulhijjah 1448H">19 Zhj</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:34</td><td>06:57</td><td>13:03</td><td>16:27</td><td>19:08</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-05-27" tabindex="-1"><th scope="row"><time datetime="2027-05-27">27</time></th><td class="hijri"><abbr title="20 Zulhijjah 1448H">20 Zhj</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:34</td><td>06:57</td><td>13:04</td><td>16:28</td><td>19:08</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-05-28" tabindex="-1"><th scope="row"><time datetime="2027-05-28">28</time></th><td class="hijri"><abbr title="21 Zulhijjah 1448H">21 Zhj</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:34</td><td>06:57</td><td>13:04</td><td>16:28</td><td>19:08</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-05-29" tabindex="-1"><th scope="row"><time datetime="2027-05-29">29</time></th><td class="hijri"><abbr title="22 Zulhijjah 1448H">22 Zhj</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:34</td><td>06:57</td><td>13:04</td><td>16:28</td><td>19:08</td><td>20:23</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 29 May–27 Jun</span></td></tr>
+      <tr id="date-05-30" tabindex="-1"><th scope="row"><time datetime="2027-05-30">30</time></th><td class="hijri"><abbr title="23 Zulhijjah 1448H">23 Zhj</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:34</td><td>06:57</td><td>13:04</td><td>16:28</td><td>19:09</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-05-31" tabindex="-1"><th scope="row"><time datetime="2027-05-31">31</time></th><td class="hijri"><abbr title="24 Zulhijjah 1448H">24 Zhj</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:34</td><td>06:57</td><td>13:04</td><td>16:28</td><td>19:09</td><td>20:23</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Jun" aria-labelledby="Jun-heading">
+  <div class="month-heading"><h2 id="Jun-heading">June</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Zhj</b> Zulhijjah</li><li><b>Muh</b> Muharram</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="June timetable">
+  <table aria-labelledby="Jun-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-06-01" tabindex="-1"><th scope="row"><time datetime="2027-06-01">01</time></th><td class="hijri"><abbr title="25 Zulhijjah 1448H">25 Zhj</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:34</td><td>06:58</td><td>13:04</td><td>16:29</td><td>19:09</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-06-02" tabindex="-1"><th scope="row"><time datetime="2027-06-02">02</time></th><td class="hijri"><abbr title="26 Zulhijjah 1448H">26 Zhj</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:34</td><td>06:58</td><td>13:04</td><td>16:29</td><td>19:09</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-06-03" tabindex="-1"><th scope="row"><time datetime="2027-06-03">03</time></th><td class="hijri"><abbr title="27 Zulhijjah 1448H">27 Zhj</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:34</td><td>06:58</td><td>13:05</td><td>16:29</td><td>19:09</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-06-04" tabindex="-1"><th scope="row"><time datetime="2027-06-04">04</time></th><td class="hijri"><abbr title="28 Zulhijjah 1448H">28 Zhj</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:34</td><td>06:58</td><td>13:05</td><td>16:29</td><td>19:09</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-06-05" tabindex="-1"><th scope="row"><time datetime="2027-06-05">05</time></th><td class="hijri"><abbr title="29 Zulhijjah 1448H">29 Zhj</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:35</td><td>06:58</td><td>13:05</td><td>16:30</td><td>19:10</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-06-06" tabindex="-1"><th scope="row"><time datetime="2027-06-06">06</time></th><td class="hijri"><abbr title="1 Muharram 1449H">01 Muh</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:35</td><td>06:58</td><td>13:05</td><td>16:30</td><td>19:10</td><td>20:25</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Islamic New Year 1449H</span></td></tr>
+      <tr id="date-06-07" tabindex="-1"><th scope="row"><time datetime="2027-06-07">07</time></th><td class="hijri"><abbr title="2 Muharram 1449H">02 Muh</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:35</td><td>06:58</td><td>13:05</td><td>16:30</td><td>19:10</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-06-08" tabindex="-1"><th scope="row"><time datetime="2027-06-08">08</time></th><td class="hijri"><abbr title="3 Muharram 1449H">03 Muh</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:35</td><td>06:59</td><td>13:05</td><td>16:30</td><td>19:10</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-06-09" tabindex="-1"><th scope="row"><time datetime="2027-06-09">09</time></th><td class="hijri"><abbr title="4 Muharram 1449H">04 Muh</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:35</td><td>06:59</td><td>13:06</td><td>16:31</td><td>19:10</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-06-10" tabindex="-1"><th scope="row"><time datetime="2027-06-10">10</time></th><td class="hijri"><abbr title="5 Muharram 1449H">05 Muh</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:35</td><td>06:59</td><td>13:06</td><td>16:31</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-06-11" tabindex="-1"><th scope="row"><time datetime="2027-06-11">11</time></th><td class="hijri"><abbr title="6 Muharram 1449H">06 Muh</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:35</td><td>06:59</td><td>13:06</td><td>16:31</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-06-12" tabindex="-1"><th scope="row"><time datetime="2027-06-12">12</time></th><td class="hijri"><abbr title="7 Muharram 1449H">07 Muh</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:35</td><td>06:59</td><td>13:06</td><td>16:31</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-06-13" tabindex="-1"><th scope="row"><time datetime="2027-06-13">13</time></th><td class="hijri"><abbr title="8 Muharram 1449H">08 Muh</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:36</td><td>07:00</td><td>13:07</td><td>16:32</td><td>19:11</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-06-14" tabindex="-1"><th scope="row"><time datetime="2027-06-14">14</time></th><td class="hijri"><abbr title="9 Muharram 1449H">09 Muh</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:36</td><td>07:00</td><td>13:07</td><td>16:32</td><td>19:11</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-06-15" tabindex="-1"><th scope="row"><time datetime="2027-06-15">15</time></th><td class="hijri"><abbr title="10 Muharram 1449H">10 Muh</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:36</td><td>07:00</td><td>13:07</td><td>16:32</td><td>19:12</td><td>20:27</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Asyura Day</span></td></tr>
+      <tr id="date-06-16" tabindex="-1"><th scope="row"><time datetime="2027-06-16">16</time></th><td class="hijri"><abbr title="11 Muharram 1449H">11 Muh</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:36</td><td>07:00</td><td>13:07</td><td>16:32</td><td>19:12</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-06-17" tabindex="-1"><th scope="row"><time datetime="2027-06-17">17</time></th><td class="hijri"><abbr title="12 Muharram 1449H">12 Muh</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:36</td><td>07:00</td><td>13:07</td><td>16:32</td><td>19:12</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-06-18" tabindex="-1"><th scope="row"><time datetime="2027-06-18">18</time></th><td class="hijri"><abbr title="13 Muharram 1449H">13 Muh</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:37</td><td>07:01</td><td>13:08</td><td>16:33</td><td>19:12</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-06-19" tabindex="-1"><th scope="row"><time datetime="2027-06-19">19</time></th><td class="hijri"><abbr title="14 Muharram 1449H">14 Muh</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:37</td><td>07:01</td><td>13:08</td><td>16:33</td><td>19:13</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-06-20" tabindex="-1"><th scope="row"><time datetime="2027-06-20">20</time></th><td class="hijri"><abbr title="15 Muharram 1449H">15 Muh</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:37</td><td>07:01</td><td>13:08</td><td>16:33</td><td>19:13</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-06-21" tabindex="-1"><th scope="row"><time datetime="2027-06-21">21</time></th><td class="hijri"><abbr title="16 Muharram 1449H">16 Muh</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:37</td><td>07:01</td><td>13:08</td><td>16:33</td><td>19:13</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-06-22" tabindex="-1"><th scope="row"><time datetime="2027-06-22">22</time></th><td class="hijri"><abbr title="17 Muharram 1449H">17 Muh</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:37</td><td>07:02</td><td>13:08</td><td>16:34</td><td>19:13</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-06-23" tabindex="-1"><th scope="row"><time datetime="2027-06-23">23</time></th><td class="hijri"><abbr title="18 Muharram 1449H">18 Muh</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:38</td><td>07:02</td><td>13:09</td><td>16:34</td><td>19:13</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-06-24" tabindex="-1"><th scope="row"><time datetime="2027-06-24">24</time></th><td class="hijri"><abbr title="19 Muharram 1449H">19 Muh</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:38</td><td>07:02</td><td>13:09</td><td>16:34</td><td>19:14</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-06-25" tabindex="-1"><th scope="row"><time datetime="2027-06-25">25</time></th><td class="hijri"><abbr title="20 Muharram 1449H">20 Muh</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:38</td><td>07:02</td><td>13:09</td><td>16:34</td><td>19:14</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-06-26" tabindex="-1"><th scope="row"><time datetime="2027-06-26">26</time></th><td class="hijri"><abbr title="21 Muharram 1449H">21 Muh</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:38</td><td>07:02</td><td>13:09</td><td>16:34</td><td>19:14</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-06-27" tabindex="-1"><th scope="row"><time datetime="2027-06-27">27</time></th><td class="hijri"><abbr title="22 Muharram 1449H">22 Muh</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:39</td><td>07:03</td><td>13:10</td><td>16:35</td><td>19:14</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-06-28" tabindex="-1"><th scope="row"><time datetime="2027-06-28">28</time></th><td class="hijri"><abbr title="23 Muharram 1449H">23 Muh</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:39</td><td>07:03</td><td>13:10</td><td>16:35</td><td>19:14</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-06-29" tabindex="-1"><th scope="row"><time datetime="2027-06-29">29</time></th><td class="hijri"><abbr title="24 Muharram 1449H">24 Muh</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:39</td><td>07:03</td><td>13:10</td><td>16:35</td><td>19:15</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-06-30" tabindex="-1"><th scope="row"><time datetime="2027-06-30">30</time></th><td class="hijri"><abbr title="25 Muharram 1449H">25 Muh</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:39</td><td>07:03</td><td>13:10</td><td>16:35</td><td>19:15</td><td>20:30</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Jul" aria-labelledby="Jul-heading">
+  <div class="month-heading"><h2 id="Jul-heading">July</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Muh</b> Muharram</li><li><b>Saf</b> Safar</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="July timetable">
+  <table aria-labelledby="Jul-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-07-01" tabindex="-1"><th scope="row"><time datetime="2027-07-01">01</time></th><td class="hijri"><abbr title="26 Muharram 1449H">26 Muh</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:40</td><td>07:03</td><td>13:10</td><td>16:35</td><td>19:15</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-02" tabindex="-1"><th scope="row"><time datetime="2027-07-02">02</time></th><td class="hijri"><abbr title="27 Muharram 1449H">27 Muh</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:40</td><td>07:04</td><td>13:10</td><td>16:35</td><td>19:15</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-03" tabindex="-1"><th scope="row"><time datetime="2027-07-03">03</time></th><td class="hijri"><abbr title="28 Muharram 1449H">28 Muh</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:40</td><td>07:04</td><td>13:11</td><td>16:36</td><td>19:15</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-04" tabindex="-1"><th scope="row"><time datetime="2027-07-04">04</time></th><td class="hijri"><abbr title="29 Muharram 1449H">29 Muh</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:40</td><td>07:04</td><td>13:11</td><td>16:36</td><td>19:16</td><td>20:30</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>Youth Day</span></td></tr>
+      <tr id="date-07-05" tabindex="-1"><th scope="row"><time datetime="2027-07-05">05</time></th><td class="hijri"><abbr title="30 Muharram 1449H">30 Muh</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:41</td><td>07:04</td><td>13:11</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>School holiday <span aria-hidden="true">·</span> Youth Day observed</span></td></tr>
+      <tr id="date-07-06" tabindex="-1"><th scope="row"><time datetime="2027-07-06">06</time></th><td class="hijri"><abbr title="1 Safar 1449H">01 Saf</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:41</td><td>07:04</td><td>13:11</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-07" tabindex="-1"><th scope="row"><time datetime="2027-07-07">07</time></th><td class="hijri"><abbr title="2 Safar 1449H">02 Saf</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:41</td><td>07:05</td><td>13:11</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-08" tabindex="-1"><th scope="row"><time datetime="2027-07-08">08</time></th><td class="hijri"><abbr title="3 Safar 1449H">03 Saf</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:41</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-09" tabindex="-1"><th scope="row"><time datetime="2027-07-09">09</time></th><td class="hijri"><abbr title="4 Safar 1449H">04 Saf</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:42</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-10" tabindex="-1"><th scope="row"><time datetime="2027-07-10">10</time></th><td class="hijri"><abbr title="5 Safar 1449H">05 Saf</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:42</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-11" tabindex="-1"><th scope="row"><time datetime="2027-07-11">11</time></th><td class="hijri"><abbr title="6 Safar 1449H">06 Saf</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:42</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:16</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-12" tabindex="-1"><th scope="row"><time datetime="2027-07-12">12</time></th><td class="hijri"><abbr title="7 Safar 1449H">07 Saf</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:42</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-13" tabindex="-1"><th scope="row"><time datetime="2027-07-13">13</time></th><td class="hijri"><abbr title="8 Safar 1449H">08 Saf</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:42</td><td>07:05</td><td>13:12</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-14" tabindex="-1"><th scope="row"><time datetime="2027-07-14">14</time></th><td class="hijri"><abbr title="9 Safar 1449H">09 Saf</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:43</td><td>07:06</td><td>13:12</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-15" tabindex="-1"><th scope="row"><time datetime="2027-07-15">15</time></th><td class="hijri"><abbr title="10 Safar 1449H">10 Saf</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:43</td><td>07:06</td><td>13:12</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-16" tabindex="-1"><th scope="row"><time datetime="2027-07-16">16</time></th><td class="hijri"><abbr title="11 Safar 1449H">11 Saf</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:43</td><td>07:06</td><td>13:12</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-17" tabindex="-1"><th scope="row"><time datetime="2027-07-17">17</time></th><td class="hijri"><abbr title="12 Safar 1449H">12 Saf</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:43</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-18" tabindex="-1"><th scope="row"><time datetime="2027-07-18">18</time></th><td class="hijri"><abbr title="13 Safar 1449H">13 Saf</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-19" tabindex="-1"><th scope="row"><time datetime="2027-07-19">19</time></th><td class="hijri"><abbr title="14 Safar 1449H">14 Saf</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-20" tabindex="-1"><th scope="row"><time datetime="2027-07-20">20</time></th><td class="hijri"><abbr title="15 Safar 1449H">15 Saf</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-21" tabindex="-1"><th scope="row"><time datetime="2027-07-21">21</time></th><td class="hijri"><abbr title="16 Safar 1449H">16 Saf</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-22" tabindex="-1"><th scope="row"><time datetime="2027-07-22">22</time></th><td class="hijri"><abbr title="17 Safar 1449H">17 Saf</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:31</td><td class="notes"></td></tr>
+      <tr id="date-07-23" tabindex="-1"><th scope="row"><time datetime="2027-07-23">23</time></th><td class="hijri"><abbr title="18 Safar 1449H">18 Saf</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:44</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-24" tabindex="-1"><th scope="row"><time datetime="2027-07-24">24</time></th><td class="hijri"><abbr title="19 Safar 1449H">19 Saf</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:45</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-25" tabindex="-1"><th scope="row"><time datetime="2027-07-25">25</time></th><td class="hijri"><abbr title="20 Safar 1449H">20 Saf</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:45</td><td>07:06</td><td>13:13</td><td>16:36</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-26" tabindex="-1"><th scope="row"><time datetime="2027-07-26">26</time></th><td class="hijri"><abbr title="21 Safar 1449H">21 Saf</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:45</td><td>07:06</td><td>13:13</td><td>16:35</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-27" tabindex="-1"><th scope="row"><time datetime="2027-07-27">27</time></th><td class="hijri"><abbr title="22 Safar 1449H">22 Saf</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:45</td><td>07:07</td><td>13:13</td><td>16:35</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-28" tabindex="-1"><th scope="row"><time datetime="2027-07-28">28</time></th><td class="hijri"><abbr title="23 Safar 1449H">23 Saf</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:45</td><td>07:07</td><td>13:13</td><td>16:35</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-29" tabindex="-1"><th scope="row"><time datetime="2027-07-29">29</time></th><td class="hijri"><abbr title="24 Safar 1449H">24 Saf</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:45</td><td>07:07</td><td>13:13</td><td>16:35</td><td>19:17</td><td>20:30</td><td class="notes"></td></tr>
+      <tr id="date-07-30" tabindex="-1"><th scope="row"><time datetime="2027-07-30">30</time></th><td class="hijri"><abbr title="25 Safar 1449H">25 Saf</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:45</td><td>07:06</td><td>13:13</td><td>16:35</td><td>19:17</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-07-31" tabindex="-1"><th scope="row"><time datetime="2027-07-31">31</time></th><td class="hijri"><abbr title="26 Safar 1449H">26 Saf</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:45</td><td>07:06</td><td>13:13</td><td>16:34</td><td>19:17</td><td>20:29</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Aug" aria-labelledby="Aug-heading">
+  <div class="month-heading"><h2 id="Aug-heading">August</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Saf</b> Safar</li><li><b>R1</b> Rabiulawal</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="August timetable">
+  <table aria-labelledby="Aug-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-08-01" tabindex="-1"><th scope="row"><time datetime="2027-08-01">01</time></th><td class="hijri"><abbr title="27 Safar 1449H">27 Saf</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:46</td><td>07:06</td><td>13:13</td><td>16:34</td><td>19:17</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-08-02" tabindex="-1"><th scope="row"><time datetime="2027-08-02">02</time></th><td class="hijri"><abbr title="28 Safar 1449H">28 Saf</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:46</td><td>07:06</td><td>13:13</td><td>16:34</td><td>19:17</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-08-03" tabindex="-1"><th scope="row"><time datetime="2027-08-03">03</time></th><td class="hijri"><abbr title="29 Safar 1449H">29 Saf</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:33</td><td>19:16</td><td>20:29</td><td class="notes"></td></tr>
+      <tr id="date-08-04" tabindex="-1"><th scope="row"><time datetime="2027-08-04">04</time></th><td class="hijri"><abbr title="1 Rabiulawal 1449H">01 R1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:33</td><td>19:16</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-08-05" tabindex="-1"><th scope="row"><time datetime="2027-08-05">05</time></th><td class="hijri"><abbr title="2 Rabiulawal 1449H">02 R1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:33</td><td>19:16</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-08-06" tabindex="-1"><th scope="row"><time datetime="2027-08-06">06</time></th><td class="hijri"><abbr title="3 Rabiulawal 1449H">03 R1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:32</td><td>19:16</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-08-07" tabindex="-1"><th scope="row"><time datetime="2027-08-07">07</time></th><td class="hijri"><abbr title="4 Rabiulawal 1449H">04 R1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:32</td><td>19:16</td><td>20:28</td><td class="notes"></td></tr>
+      <tr id="date-08-08" tabindex="-1"><th scope="row"><time datetime="2027-08-08">08</time></th><td class="hijri"><abbr title="5 Rabiulawal 1449H">05 R1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:32</td><td>19:16</td><td>20:27</td><td class="notes"></td></tr>
+      <tr id="date-08-09" tabindex="-1"><th scope="row"><time datetime="2027-08-09">09</time></th><td class="hijri"><abbr title="6 Rabiulawal 1449H">06 R1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:31</td><td>19:16</td><td>20:27</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>National Day</span></td></tr>
+      <tr id="date-08-10" tabindex="-1"><th scope="row"><time datetime="2027-08-10">10</time></th><td class="hijri"><abbr title="7 Rabiulawal 1449H">07 R1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:46</td><td>07:06</td><td>13:12</td><td>16:31</td><td>19:15</td><td>20:27</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>School holiday <span aria-hidden="true">·</span> Day after National Day</span></td></tr>
+      <tr id="date-08-11" tabindex="-1"><th scope="row"><time datetime="2027-08-11">11</time></th><td class="hijri"><abbr title="8 Rabiulawal 1449H">08 R1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:46</td><td>07:06</td><td>13:11</td><td>16:30</td><td>19:15</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-08-12" tabindex="-1"><th scope="row"><time datetime="2027-08-12">12</time></th><td class="hijri"><abbr title="9 Rabiulawal 1449H">09 R1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:46</td><td>07:05</td><td>13:11</td><td>16:30</td><td>19:15</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-08-13" tabindex="-1"><th scope="row"><time datetime="2027-08-13">13</time></th><td class="hijri"><abbr title="10 Rabiulawal 1449H">10 R1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:46</td><td>07:05</td><td>13:11</td><td>16:29</td><td>19:15</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-08-14" tabindex="-1"><th scope="row"><time datetime="2027-08-14">14</time></th><td class="hijri"><abbr title="11 Rabiulawal 1449H">11 R1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:46</td><td>07:05</td><td>13:11</td><td>16:29</td><td>19:15</td><td>20:26</td><td class="notes"></td></tr>
+      <tr id="date-08-15" tabindex="-1"><th scope="row"><time datetime="2027-08-15">15</time></th><td class="hijri"><abbr title="12 Rabiulawal 1449H">12 R1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:46</td><td>07:05</td><td>13:11</td><td>16:28</td><td>19:14</td><td>20:25</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Maulidur Rasul</span></td></tr>
+      <tr id="date-08-16" tabindex="-1"><th scope="row"><time datetime="2027-08-16">16</time></th><td class="hijri"><abbr title="13 Rabiulawal 1449H">13 R1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:46</td><td>07:05</td><td>13:10</td><td>16:28</td><td>19:14</td><td>20:25</td><td class="notes"></td></tr>
+      <tr id="date-08-17" tabindex="-1"><th scope="row"><time datetime="2027-08-17">17</time></th><td class="hijri"><abbr title="14 Rabiulawal 1449H">14 R1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:46</td><td>07:05</td><td>13:10</td><td>16:27</td><td>19:14</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-08-18" tabindex="-1"><th scope="row"><time datetime="2027-08-18">18</time></th><td class="hijri"><abbr title="15 Rabiulawal 1449H">15 R1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:46</td><td>07:04</td><td>13:10</td><td>16:27</td><td>19:14</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-08-19" tabindex="-1"><th scope="row"><time datetime="2027-08-19">19</time></th><td class="hijri"><abbr title="16 Rabiulawal 1449H">16 R1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:45</td><td>07:04</td><td>13:10</td><td>16:26</td><td>19:13</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-08-20" tabindex="-1"><th scope="row"><time datetime="2027-08-20">20</time></th><td class="hijri"><abbr title="17 Rabiulawal 1449H">17 R1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:45</td><td>07:04</td><td>13:10</td><td>16:26</td><td>19:13</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-08-21" tabindex="-1"><th scope="row"><time datetime="2027-08-21">21</time></th><td class="hijri"><abbr title="18 Rabiulawal 1449H">18 R1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:45</td><td>07:04</td><td>13:09</td><td>16:25</td><td>19:13</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-08-22" tabindex="-1"><th scope="row"><time datetime="2027-08-22">22</time></th><td class="hijri"><abbr title="19 Rabiulawal 1449H">19 R1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:45</td><td>07:04</td><td>13:09</td><td>16:24</td><td>19:12</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-08-23" tabindex="-1"><th scope="row"><time datetime="2027-08-23">23</time></th><td class="hijri"><abbr title="20 Rabiulawal 1449H">20 R1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:45</td><td>07:03</td><td>13:09</td><td>16:24</td><td>19:12</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-08-24" tabindex="-1"><th scope="row"><time datetime="2027-08-24">24</time></th><td class="hijri"><abbr title="21 Rabiulawal 1449H">21 R1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:45</td><td>07:03</td><td>13:09</td><td>16:23</td><td>19:12</td><td>20:22</td><td class="notes"></td></tr>
+      <tr id="date-08-25" tabindex="-1"><th scope="row"><time datetime="2027-08-25">25</time></th><td class="hijri"><abbr title="22 Rabiulawal 1449H">22 R1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:45</td><td>07:03</td><td>13:08</td><td>16:22</td><td>19:12</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-08-26" tabindex="-1"><th scope="row"><time datetime="2027-08-26">26</time></th><td class="hijri"><abbr title="23 Rabiulawal 1449H">23 R1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:45</td><td>07:03</td><td>13:08</td><td>16:21</td><td>19:11</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-08-27" tabindex="-1"><th scope="row"><time datetime="2027-08-27">27</time></th><td class="hijri"><abbr title="24 Rabiulawal 1449H">24 R1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:44</td><td>07:02</td><td>13:08</td><td>16:21</td><td>19:11</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-08-28" tabindex="-1"><th scope="row"><time datetime="2027-08-28">28</time></th><td class="hijri"><abbr title="25 Rabiulawal 1449H">25 R1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:44</td><td>07:02</td><td>13:07</td><td>16:20</td><td>19:11</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-08-29" tabindex="-1"><th scope="row"><time datetime="2027-08-29">29</time></th><td class="hijri"><abbr title="26 Rabiulawal 1449H">26 R1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:44</td><td>07:02</td><td>13:07</td><td>16:19</td><td>19:10</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-08-30" tabindex="-1"><th scope="row"><time datetime="2027-08-30">30</time></th><td class="hijri"><abbr title="27 Rabiulawal 1449H">27 R1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:44</td><td>07:02</td><td>13:07</td><td>16:18</td><td>19:10</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-08-31" tabindex="-1"><th scope="row"><time datetime="2027-08-31">31</time></th><td class="hijri"><abbr title="28 Rabiulawal 1449H">28 R1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:44</td><td>07:01</td><td>13:06</td><td>16:18</td><td>19:10</td><td>20:19</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Sep" aria-labelledby="Sep-heading">
+  <div class="month-heading"><h2 id="Sep-heading">September</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>R1</b> Rabiulawal</li><li><b>R2</b> Rabiulakhir</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="September timetable">
+  <table aria-labelledby="Sep-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-09-01" tabindex="-1"><th scope="row"><time datetime="2027-09-01">01</time></th><td class="hijri"><abbr title="29 Rabiulawal 1449H">29 R1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:43</td><td>07:01</td><td>13:06</td><td>16:17</td><td>19:09</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-09-02" tabindex="-1"><th scope="row"><time datetime="2027-09-02">02</time></th><td class="hijri"><abbr title="1 Rabiulakhir 1449H">01 R2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:43</td><td>07:01</td><td>13:06</td><td>16:16</td><td>19:09</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-09-03" tabindex="-1"><th scope="row"><time datetime="2027-09-03">03</time></th><td class="hijri"><abbr title="2 Rabiulakhir 1449H">02 R2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:43</td><td>07:00</td><td>13:05</td><td>16:15</td><td>19:08</td><td>20:18</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>Teachers’ Day <span aria-hidden="true">·</span> School holiday</span></td></tr>
+      <tr id="date-09-04" tabindex="-1"><th scope="row"><time datetime="2027-09-04">04</time></th><td class="hijri"><abbr title="3 Rabiulakhir 1449H">03 R2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:43</td><td>07:00</td><td>13:05</td><td>16:14</td><td>19:08</td><td>20:17</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 4–12 Sep</span></td></tr>
+      <tr id="date-09-05" tabindex="-1"><th scope="row"><time datetime="2027-09-05">05</time></th><td class="hijri"><abbr title="4 Rabiulakhir 1449H">04 R2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:43</td><td>07:00</td><td>13:05</td><td>16:13</td><td>19:08</td><td>20:17</td><td class="notes"></td></tr>
+      <tr id="date-09-06" tabindex="-1"><th scope="row"><time datetime="2027-09-06">06</time></th><td class="hijri"><abbr title="5 Rabiulakhir 1449H">05 R2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:42</td><td>07:00</td><td>13:04</td><td>16:12</td><td>19:07</td><td>20:16</td><td class="notes"></td></tr>
+      <tr id="date-09-07" tabindex="-1"><th scope="row"><time datetime="2027-09-07">07</time></th><td class="hijri"><abbr title="6 Rabiulakhir 1449H">06 R2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:42</td><td>06:59</td><td>13:04</td><td>16:11</td><td>19:07</td><td>20:16</td><td class="notes"></td></tr>
+      <tr id="date-09-08" tabindex="-1"><th scope="row"><time datetime="2027-09-08">08</time></th><td class="hijri"><abbr title="7 Rabiulakhir 1449H">07 R2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:42</td><td>06:59</td><td>13:04</td><td>16:10</td><td>19:07</td><td>20:16</td><td class="notes"></td></tr>
+      <tr id="date-09-09" tabindex="-1"><th scope="row"><time datetime="2027-09-09">09</time></th><td class="hijri"><abbr title="8 Rabiulakhir 1449H">08 R2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:42</td><td>06:59</td><td>13:03</td><td>16:09</td><td>19:06</td><td>20:15</td><td class="notes"></td></tr>
+      <tr id="date-09-10" tabindex="-1"><th scope="row"><time datetime="2027-09-10">10</time></th><td class="hijri"><abbr title="9 Rabiulakhir 1449H">09 R2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:41</td><td>06:58</td><td>13:03</td><td>16:08</td><td>19:06</td><td>20:15</td><td class="notes"></td></tr>
+      <tr id="date-09-11" tabindex="-1"><th scope="row"><time datetime="2027-09-11">11</time></th><td class="hijri"><abbr title="10 Rabiulakhir 1449H">10 R2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:41</td><td>06:58</td><td>13:03</td><td>16:07</td><td>19:05</td><td>20:14</td><td class="notes"></td></tr>
+      <tr id="date-09-12" tabindex="-1"><th scope="row"><time datetime="2027-09-12">12</time></th><td class="hijri"><abbr title="11 Rabiulakhir 1449H">11 R2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:41</td><td>06:58</td><td>13:02</td><td>16:06</td><td>19:05</td><td>20:14</td><td class="notes"></td></tr>
+      <tr id="date-09-13" tabindex="-1"><th scope="row"><time datetime="2027-09-13">13</time></th><td class="hijri"><abbr title="12 Rabiulakhir 1449H">12 R2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:40</td><td>06:57</td><td>13:02</td><td>16:05</td><td>19:05</td><td>20:13</td><td class="notes"></td></tr>
+      <tr id="date-09-14" tabindex="-1"><th scope="row"><time datetime="2027-09-14">14</time></th><td class="hijri"><abbr title="13 Rabiulakhir 1449H">13 R2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:40</td><td>06:57</td><td>13:02</td><td>16:04</td><td>19:04</td><td>20:13</td><td class="notes"></td></tr>
+      <tr id="date-09-15" tabindex="-1"><th scope="row"><time datetime="2027-09-15">15</time></th><td class="hijri"><abbr title="14 Rabiulakhir 1449H">14 R2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:40</td><td>06:57</td><td>13:01</td><td>16:03</td><td>19:04</td><td>20:13</td><td class="notes"></td></tr>
+      <tr id="date-09-16" tabindex="-1"><th scope="row"><time datetime="2027-09-16">16</time></th><td class="hijri"><abbr title="15 Rabiulakhir 1449H">15 R2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:40</td><td>06:56</td><td>13:01</td><td>16:02</td><td>19:03</td><td>20:12</td><td class="notes"></td></tr>
+      <tr id="date-09-17" tabindex="-1"><th scope="row"><time datetime="2027-09-17">17</time></th><td class="hijri"><abbr title="16 Rabiulakhir 1449H">16 R2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:39</td><td>06:56</td><td>13:01</td><td>16:01</td><td>19:03</td><td>20:12</td><td class="notes"></td></tr>
+      <tr id="date-09-18" tabindex="-1"><th scope="row"><time datetime="2027-09-18">18</time></th><td class="hijri"><abbr title="17 Rabiulakhir 1449H">17 R2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:39</td><td>06:56</td><td>13:00</td><td>16:00</td><td>19:03</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-09-19" tabindex="-1"><th scope="row"><time datetime="2027-09-19">19</time></th><td class="hijri"><abbr title="18 Rabiulakhir 1449H">18 R2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:39</td><td>06:55</td><td>13:00</td><td>15:59</td><td>19:02</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-09-20" tabindex="-1"><th scope="row"><time datetime="2027-09-20">20</time></th><td class="hijri"><abbr title="19 Rabiulakhir 1449H">19 R2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:38</td><td>06:55</td><td>13:00</td><td>15:59</td><td>19:02</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-09-21" tabindex="-1"><th scope="row"><time datetime="2027-09-21">21</time></th><td class="hijri"><abbr title="20 Rabiulakhir 1449H">20 R2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:38</td><td>06:55</td><td>12:59</td><td>16:00</td><td>19:01</td><td>20:10</td><td class="notes"></td></tr>
+      <tr id="date-09-22" tabindex="-1"><th scope="row"><time datetime="2027-09-22">22</time></th><td class="hijri"><abbr title="21 Rabiulakhir 1449H">21 R2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:38</td><td>06:54</td><td>12:59</td><td>16:00</td><td>19:01</td><td>20:10</td><td class="notes"></td></tr>
+      <tr id="date-09-23" tabindex="-1"><th scope="row"><time datetime="2027-09-23">23</time></th><td class="hijri"><abbr title="22 Rabiulakhir 1449H">22 R2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:37</td><td>06:54</td><td>12:58</td><td>16:01</td><td>19:01</td><td>20:09</td><td class="notes"></td></tr>
+      <tr id="date-09-24" tabindex="-1"><th scope="row"><time datetime="2027-09-24">24</time></th><td class="hijri"><abbr title="23 Rabiulakhir 1449H">23 R2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:37</td><td>06:54</td><td>12:58</td><td>16:01</td><td>19:00</td><td>20:09</td><td class="notes"></td></tr>
+      <tr id="date-09-25" tabindex="-1"><th scope="row"><time datetime="2027-09-25">25</time></th><td class="hijri"><abbr title="24 Rabiulakhir 1449H">24 R2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:37</td><td>06:53</td><td>12:58</td><td>16:01</td><td>19:00</td><td>20:09</td><td class="notes"></td></tr>
+      <tr id="date-09-26" tabindex="-1"><th scope="row"><time datetime="2027-09-26">26</time></th><td class="hijri"><abbr title="25 Rabiulakhir 1449H">25 R2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:36</td><td>06:53</td><td>12:57</td><td>16:02</td><td>19:00</td><td>20:08</td><td class="notes"></td></tr>
+      <tr id="date-09-27" tabindex="-1"><th scope="row"><time datetime="2027-09-27">27</time></th><td class="hijri"><abbr title="26 Rabiulakhir 1449H">26 R2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:36</td><td>06:53</td><td>12:57</td><td>16:02</td><td>18:59</td><td>20:08</td><td class="notes"></td></tr>
+      <tr id="date-09-28" tabindex="-1"><th scope="row"><time datetime="2027-09-28">28</time></th><td class="hijri"><abbr title="27 Rabiulakhir 1449H">27 R2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:36</td><td>06:53</td><td>12:57</td><td>16:02</td><td>18:59</td><td>20:08</td><td class="notes"></td></tr>
+      <tr id="date-09-29" tabindex="-1"><th scope="row"><time datetime="2027-09-29">29</time></th><td class="hijri"><abbr title="28 Rabiulakhir 1449H">28 R2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:36</td><td>06:52</td><td>12:56</td><td>16:02</td><td>18:58</td><td>20:07</td><td class="notes"></td></tr>
+      <tr id="date-09-30" tabindex="-1"><th scope="row"><time datetime="2027-09-30">30</time></th><td class="hijri"><abbr title="29 Rabiulakhir 1449H">29 R2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:35</td><td>06:52</td><td>12:56</td><td>16:03</td><td>18:58</td><td>20:07</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Oct" aria-labelledby="Oct-heading">
+  <div class="month-heading"><h2 id="Oct-heading">October</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>R2</b> Rabiulakhir</li><li><b>J1</b> Jamadilawal</li><li><b>J2</b> Jamadilakhir</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="October timetable">
+  <table aria-labelledby="Oct-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-10-01" tabindex="-1"><th scope="row"><time datetime="2027-10-01">01</time></th><td class="hijri"><abbr title="30 Rabiulakhir 1449H">30 R2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:35</td><td>06:52</td><td>12:56</td><td>16:03</td><td>18:58</td><td>20:07</td><td class="notes"></td></tr>
+      <tr id="date-10-02" tabindex="-1"><th scope="row"><time datetime="2027-10-02">02</time></th><td class="hijri"><abbr title="1 Jamadilawal 1449H">01 J1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:35</td><td>06:51</td><td>12:55</td><td>16:03</td><td>18:57</td><td>20:06</td><td class="notes"></td></tr>
+      <tr id="date-10-03" tabindex="-1"><th scope="row"><time datetime="2027-10-03">03</time></th><td class="hijri"><abbr title="2 Jamadilawal 1449H">02 J1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:34</td><td>06:51</td><td>12:55</td><td>16:04</td><td>18:57</td><td>20:06</td><td class="notes"></td></tr>
+      <tr id="date-10-04" tabindex="-1"><th scope="row"><time datetime="2027-10-04">04</time></th><td class="hijri"><abbr title="3 Jamadilawal 1449H">03 J1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:34</td><td>06:51</td><td>12:55</td><td>16:04</td><td>18:57</td><td>20:06</td><td class="notes"></td></tr>
+      <tr id="date-10-05" tabindex="-1"><th scope="row"><time datetime="2027-10-05">05</time></th><td class="hijri"><abbr title="4 Jamadilawal 1449H">04 J1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:34</td><td>06:51</td><td>12:55</td><td>16:04</td><td>18:56</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-10-06" tabindex="-1"><th scope="row"><time datetime="2027-10-06">06</time></th><td class="hijri"><abbr title="5 Jamadilawal 1449H">05 J1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:33</td><td>06:50</td><td>12:54</td><td>16:04</td><td>18:56</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-10-07" tabindex="-1"><th scope="row"><time datetime="2027-10-07">07</time></th><td class="hijri"><abbr title="6 Jamadilawal 1449H">06 J1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:33</td><td>06:50</td><td>12:54</td><td>16:04</td><td>18:56</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-10-08" tabindex="-1"><th scope="row"><time datetime="2027-10-08">08</time></th><td class="hijri"><abbr title="7 Jamadilawal 1449H">07 J1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:33</td><td>06:50</td><td>12:54</td><td>16:05</td><td>18:55</td><td>20:05</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>Children’s Day <span aria-hidden="true">·</span> Primary schools and primary sections only</span></td></tr>
+      <tr id="date-10-09" tabindex="-1"><th scope="row"><time datetime="2027-10-09">09</time></th><td class="hijri"><abbr title="8 Jamadilawal 1449H">08 J1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:32</td><td>06:50</td><td>12:53</td><td>16:05</td><td>18:55</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-10-10" tabindex="-1"><th scope="row"><time datetime="2027-10-10">10</time></th><td class="hijri"><abbr title="9 Jamadilawal 1449H">09 J1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:32</td><td>06:49</td><td>12:53</td><td>16:05</td><td>18:55</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-10-11" tabindex="-1"><th scope="row"><time datetime="2027-10-11">11</time></th><td class="hijri"><abbr title="10 Jamadilawal 1449H">10 J1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:32</td><td>06:49</td><td>12:53</td><td>16:05</td><td>18:55</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-10-12" tabindex="-1"><th scope="row"><time datetime="2027-10-12">12</time></th><td class="hijri"><abbr title="11 Jamadilawal 1449H">11 J1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:32</td><td>06:49</td><td>12:53</td><td>16:06</td><td>18:54</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-10-13" tabindex="-1"><th scope="row"><time datetime="2027-10-13">13</time></th><td class="hijri"><abbr title="12 Jamadilawal 1449H">12 J1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:31</td><td>06:49</td><td>12:52</td><td>16:06</td><td>18:54</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-10-14" tabindex="-1"><th scope="row"><time datetime="2027-10-14">14</time></th><td class="hijri"><abbr title="13 Jamadilawal 1449H">13 J1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:31</td><td>06:48</td><td>12:52</td><td>16:06</td><td>18:54</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-10-15" tabindex="-1"><th scope="row"><time datetime="2027-10-15">15</time></th><td class="hijri"><abbr title="14 Jamadilawal 1449H">14 J1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:31</td><td>06:48</td><td>12:52</td><td>16:06</td><td>18:53</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-10-16" tabindex="-1"><th scope="row"><time datetime="2027-10-16">16</time></th><td class="hijri"><abbr title="15 Jamadilawal 1449H">15 J1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:30</td><td>06:48</td><td>12:52</td><td>16:06</td><td>18:53</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-10-17" tabindex="-1"><th scope="row"><time datetime="2027-10-17">17</time></th><td class="hijri"><abbr title="16 Jamadilawal 1449H">16 J1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:30</td><td>06:48</td><td>12:52</td><td>16:06</td><td>18:53</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-10-18" tabindex="-1"><th scope="row"><time datetime="2027-10-18">18</time></th><td class="hijri"><abbr title="17 Jamadilawal 1449H">17 J1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:30</td><td>06:48</td><td>12:51</td><td>16:07</td><td>18:53</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-19" tabindex="-1"><th scope="row"><time datetime="2027-10-19">19</time></th><td class="hijri"><abbr title="18 Jamadilawal 1449H">18 J1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:30</td><td>06:48</td><td>12:51</td><td>16:07</td><td>18:53</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-20" tabindex="-1"><th scope="row"><time datetime="2027-10-20">20</time></th><td class="hijri"><abbr title="19 Jamadilawal 1449H">19 J1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:29</td><td>06:47</td><td>12:51</td><td>16:07</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-21" tabindex="-1"><th scope="row"><time datetime="2027-10-21">21</time></th><td class="hijri"><abbr title="20 Jamadilawal 1449H">20 J1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:29</td><td>06:47</td><td>12:51</td><td>16:07</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-22" tabindex="-1"><th scope="row"><time datetime="2027-10-22">22</time></th><td class="hijri"><abbr title="21 Jamadilawal 1449H">21 J1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:29</td><td>06:47</td><td>12:51</td><td>16:07</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-23" tabindex="-1"><th scope="row"><time datetime="2027-10-23">23</time></th><td class="hijri"><abbr title="22 Jamadilawal 1449H">22 J1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:29</td><td>06:47</td><td>12:51</td><td>16:08</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-24" tabindex="-1"><th scope="row"><time datetime="2027-10-24">24</time></th><td class="hijri"><abbr title="23 Jamadilawal 1449H">23 J1</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:29</td><td>06:47</td><td>12:50</td><td>16:08</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-25" tabindex="-1"><th scope="row"><time datetime="2027-10-25">25</time></th><td class="hijri"><abbr title="24 Jamadilawal 1449H">24 J1</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:08</td><td>18:52</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-26" tabindex="-1"><th scope="row"><time datetime="2027-10-26">26</time></th><td class="hijri"><abbr title="25 Jamadilawal 1449H">25 J1</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:08</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-27" tabindex="-1"><th scope="row"><time datetime="2027-10-27">27</time></th><td class="hijri"><abbr title="26 Jamadilawal 1449H">26 J1</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:08</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-28" tabindex="-1"><th scope="row"><time datetime="2027-10-28">28</time></th><td class="hijri"><abbr title="27 Jamadilawal 1449H">27 J1</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:09</td><td>18:51</td><td>20:02</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Deepavali</span></td></tr>
+      <tr id="date-10-29" tabindex="-1"><th scope="row"><time datetime="2027-10-29">29</time></th><td class="hijri"><abbr title="28 Jamadilawal 1449H">28 J1</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:09</td><td>18:51</td><td>20:02</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>Last day of term <span aria-hidden="true">·</span> SEC written exam venues only</span></td></tr>
+      <tr id="date-10-30" tabindex="-1"><th scope="row"><time datetime="2027-10-30">30</time></th><td class="hijri"><abbr title="29 Jamadilawal 1449H">29 J1</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:28</td><td>06:47</td><td>12:50</td><td>16:09</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-10-31" tabindex="-1"><th scope="row"><time datetime="2027-10-31">31</time></th><td class="hijri"><abbr title="1 Jamadilakhir 1449H">01 J2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:09</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Nov" aria-labelledby="Nov-heading">
+  <div class="month-heading"><h2 id="Nov-heading">November</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>J2</b> Jamadilakhir</li><li><b>Rej</b> Rejab</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="November timetable">
+  <table aria-labelledby="Nov-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-11-01" tabindex="-1"><th scope="row"><time datetime="2027-11-01">01</time></th><td class="hijri"><abbr title="2 Jamadilakhir 1449H">02 J2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:09</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-02" tabindex="-1"><th scope="row"><time datetime="2027-11-02">02</time></th><td class="hijri"><abbr title="3 Jamadilakhir 1449H">03 J2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:10</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-03" tabindex="-1"><th scope="row"><time datetime="2027-11-03">03</time></th><td class="hijri"><abbr title="4 Jamadilakhir 1449H">04 J2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:10</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-04" tabindex="-1"><th scope="row"><time datetime="2027-11-04">04</time></th><td class="hijri"><abbr title="5 Jamadilakhir 1449H">05 J2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:10</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-05" tabindex="-1"><th scope="row"><time datetime="2027-11-05">05</time></th><td class="hijri"><abbr title="6 Jamadilakhir 1449H">06 J2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:10</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-06" tabindex="-1"><th scope="row"><time datetime="2027-11-06">06</time></th><td class="hijri"><abbr title="7 Jamadilakhir 1449H">07 J2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:11</td><td>18:51</td><td>20:02</td><td class="notes"></td></tr>
+      <tr id="date-11-07" tabindex="-1"><th scope="row"><time datetime="2027-11-07">07</time></th><td class="hijri"><abbr title="8 Jamadilakhir 1449H">08 J2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:11</td><td>18:51</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-11-08" tabindex="-1"><th scope="row"><time datetime="2027-11-08">08</time></th><td class="hijri"><abbr title="9 Jamadilakhir 1449H">09 J2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:11</td><td>18:51</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-11-09" tabindex="-1"><th scope="row"><time datetime="2027-11-09">09</time></th><td class="hijri"><abbr title="10 Jamadilakhir 1449H">10 J2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:11</td><td>18:51</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-11-10" tabindex="-1"><th scope="row"><time datetime="2027-11-10">10</time></th><td class="hijri"><abbr title="11 Jamadilakhir 1449H">11 J2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:12</td><td>18:51</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-11-11" tabindex="-1"><th scope="row"><time datetime="2027-11-11">11</time></th><td class="hijri"><abbr title="12 Jamadilakhir 1449H">12 J2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:27</td><td>06:47</td><td>12:50</td><td>16:12</td><td>18:51</td><td>20:03</td><td class="notes"></td></tr>
+      <tr id="date-11-12" tabindex="-1"><th scope="row"><time datetime="2027-11-12">12</time></th><td class="hijri"><abbr title="13 Jamadilakhir 1449H">13 J2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:27</td><td>06:48</td><td>12:50</td><td>16:12</td><td>18:51</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-11-13" tabindex="-1"><th scope="row"><time datetime="2027-11-13">13</time></th><td class="hijri"><abbr title="14 Jamadilakhir 1449H">14 J2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:27</td><td>06:48</td><td>12:51</td><td>16:12</td><td>18:51</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-11-14" tabindex="-1"><th scope="row"><time datetime="2027-11-14">14</time></th><td class="hijri"><abbr title="15 Jamadilakhir 1449H">15 J2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:27</td><td>06:48</td><td>12:51</td><td>16:13</td><td>18:52</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-11-15" tabindex="-1"><th scope="row"><time datetime="2027-11-15">15</time></th><td class="hijri"><abbr title="16 Jamadilakhir 1449H">16 J2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:27</td><td>06:48</td><td>12:51</td><td>16:13</td><td>18:52</td><td>20:04</td><td class="notes"></td></tr>
+      <tr id="date-11-16" tabindex="-1"><th scope="row"><time datetime="2027-11-16">16</time></th><td class="hijri"><abbr title="17 Jamadilakhir 1449H">17 J2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:27</td><td>06:48</td><td>12:51</td><td>16:13</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-11-17" tabindex="-1"><th scope="row"><time datetime="2027-11-17">17</time></th><td class="hijri"><abbr title="18 Jamadilakhir 1449H">18 J2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:27</td><td>06:49</td><td>12:51</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-11-18" tabindex="-1"><th scope="row"><time datetime="2027-11-18">18</time></th><td class="hijri"><abbr title="19 Jamadilakhir 1449H">19 J2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:27</td><td>06:49</td><td>12:52</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-11-19" tabindex="-1"><th scope="row"><time datetime="2027-11-19">19</time></th><td class="hijri"><abbr title="20 Jamadilakhir 1449H">20 J2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:27</td><td>06:49</td><td>12:52</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
+      <tr id="date-11-20" tabindex="-1"><th scope="row"><time datetime="2027-11-20">20</time></th><td class="hijri"><abbr title="21 Jamadilakhir 1449H">21 J2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:28</td><td>06:49</td><td>12:52</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 20 Nov–31 Dec · MOE kindergarten, primary and secondary</span></td></tr>
+      <tr id="date-11-21" tabindex="-1"><th scope="row"><time datetime="2027-11-21">21</time></th><td class="hijri"><abbr title="22 Jamadilakhir 1449H">22 J2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:28</td><td>06:50</td><td>12:52</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"></td></tr>
+      <tr id="date-11-22" tabindex="-1"><th scope="row"><time datetime="2027-11-22">22</time></th><td class="hijri"><abbr title="23 Jamadilakhir 1449H">23 J2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:28</td><td>06:50</td><td>12:53</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"></td></tr>
+      <tr id="date-11-23" tabindex="-1"><th scope="row"><time datetime="2027-11-23">23</time></th><td class="hijri"><abbr title="24 Jamadilakhir 1449H">24 J2</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:28</td><td>06:50</td><td>12:53</td><td>16:16</td><td>18:53</td><td>20:07</td><td class="notes"></td></tr>
+      <tr id="date-11-24" tabindex="-1"><th scope="row"><time datetime="2027-11-24">24</time></th><td class="hijri"><abbr title="25 Jamadilakhir 1449H">25 J2</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:28</td><td>06:50</td><td>12:53</td><td>16:16</td><td>18:54</td><td>20:07</td><td class="notes"></td></tr>
+      <tr id="date-11-25" tabindex="-1"><th scope="row"><time datetime="2027-11-25">25</time></th><td class="hijri"><abbr title="26 Jamadilakhir 1449H">26 J2</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:28</td><td>06:51</td><td>12:53</td><td>16:17</td><td>18:54</td><td>20:08</td><td class="notes"></td></tr>
+      <tr id="date-11-26" tabindex="-1"><th scope="row"><time datetime="2027-11-26">26</time></th><td class="hijri"><abbr title="27 Jamadilakhir 1449H">27 J2</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:29</td><td>06:51</td><td>12:54</td><td>16:17</td><td>18:54</td><td>20:08</td><td class="notes"></td></tr>
+      <tr id="date-11-27" tabindex="-1"><th scope="row"><time datetime="2027-11-27">27</time></th><td class="hijri"><abbr title="28 Jamadilakhir 1449H">28 J2</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:29</td><td>06:51</td><td>12:54</td><td>16:17</td><td>18:55</td><td>20:08</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 27 Nov–31 Dec · JC 1, MI 1 and MI 2</span></td></tr>
+      <tr id="date-11-28" tabindex="-1"><th scope="row"><time datetime="2027-11-28">28</time></th><td class="hijri"><abbr title="29 Jamadilakhir 1449H">29 J2</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:29</td><td>06:52</td><td>12:54</td><td>16:18</td><td>18:55</td><td>20:09</td><td class="notes"></td></tr>
+      <tr id="date-11-29" tabindex="-1"><th scope="row"><time datetime="2027-11-29">29</time></th><td class="hijri"><abbr title="30 Jamadilakhir 1449H">30 J2</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:29</td><td>06:52</td><td>12:55</td><td>16:18</td><td>18:55</td><td>20:09</td><td class="notes"></td></tr>
+      <tr id="date-11-30" tabindex="-1"><th scope="row"><time datetime="2027-11-30">30</time></th><td class="hijri"><abbr title="1 Rejab 1449H">01 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:30</td><td>06:52</td><td>12:55</td><td>16:19</td><td>18:56</td><td>20:10</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section id="Dec" aria-labelledby="Dec-heading">
+  <div class="month-heading"><h2 id="Dec-heading">December</h2><ul class="legend" aria-label="Hijri month abbreviations"><li><b>Rej</b> Rejab</li><li><b>Sya</b> Syaaban</li></ul></div>
+  <div class="timetable-scroll" tabindex="0" role="region" aria-label="December timetable">
+  <table aria-labelledby="Dec-heading">
+    <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
+    <thead><tr><th scope="col">Date</th><th scope="col">Hijri</th><th scope="col">Day</th><th scope="col">Subuh</th><th scope="col">Syuruk</th><th scope="col">Zohor</th><th scope="col">Asar</th><th scope="col">Maghrib</th><th scope="col">Isyak</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr id="date-12-01" tabindex="-1"><th scope="row"><time datetime="2027-12-01">01</time></th><td class="hijri"><abbr title="2 Rejab 1449H">02 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:30</td><td>06:53</td><td>12:55</td><td>16:19</td><td>18:56</td><td>20:10</td><td class="notes"></td></tr>
+      <tr id="date-12-02" tabindex="-1"><th scope="row"><time datetime="2027-12-02">02</time></th><td class="hijri"><abbr title="3 Rejab 1449H">03 Rej</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:30</td><td>06:53</td><td>12:56</td><td>16:19</td><td>18:56</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-12-03" tabindex="-1"><th scope="row"><time datetime="2027-12-03">03</time></th><td class="hijri"><abbr title="4 Rejab 1449H">04 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:31</td><td>06:54</td><td>12:56</td><td>16:20</td><td>18:57</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-12-04" tabindex="-1"><th scope="row"><time datetime="2027-12-04">04</time></th><td class="hijri"><abbr title="5 Rejab 1449H">05 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:31</td><td>06:54</td><td>12:57</td><td>16:20</td><td>18:57</td><td>20:11</td><td class="notes"></td></tr>
+      <tr id="date-12-05" tabindex="-1"><th scope="row"><time datetime="2027-12-05">05</time></th><td class="hijri"><abbr title="6 Rejab 1449H">06 Rej</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:31</td><td>06:55</td><td>12:57</td><td>16:21</td><td>18:58</td><td>20:12</td><td class="notes"></td></tr>
+      <tr id="date-12-06" tabindex="-1"><th scope="row"><time datetime="2027-12-06">06</time></th><td class="hijri"><abbr title="7 Rejab 1449H">07 Rej</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:32</td><td>06:55</td><td>12:58</td><td>16:21</td><td>18:58</td><td>20:12</td><td class="notes"></td></tr>
+      <tr id="date-12-07" tabindex="-1"><th scope="row"><time datetime="2027-12-07">07</time></th><td class="hijri"><abbr title="8 Rejab 1449H">08 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:32</td><td>06:55</td><td>12:58</td><td>16:22</td><td>18:58</td><td>20:13</td><td class="notes"></td></tr>
+      <tr id="date-12-08" tabindex="-1"><th scope="row"><time datetime="2027-12-08">08</time></th><td class="hijri"><abbr title="9 Rejab 1449H">09 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:32</td><td>06:56</td><td>12:58</td><td>16:22</td><td>18:59</td><td>20:13</td><td class="notes"></td></tr>
+      <tr id="date-12-09" tabindex="-1"><th scope="row"><time datetime="2027-12-09">09</time></th><td class="hijri"><abbr title="10 Rejab 1449H">10 Rej</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:33</td><td>06:56</td><td>12:59</td><td>16:23</td><td>18:59</td><td>20:14</td><td class="notes"></td></tr>
+      <tr id="date-12-10" tabindex="-1"><th scope="row"><time datetime="2027-12-10">10</time></th><td class="hijri"><abbr title="11 Rejab 1449H">11 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:33</td><td>06:57</td><td>12:59</td><td>16:23</td><td>19:00</td><td>20:14</td><td class="notes"></td></tr>
+      <tr id="date-12-11" tabindex="-1"><th scope="row"><time datetime="2027-12-11">11</time></th><td class="hijri"><abbr title="12 Rejab 1449H">12 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:34</td><td>06:57</td><td>13:00</td><td>16:24</td><td>19:00</td><td>20:15</td><td class="notes"></td></tr>
+      <tr id="date-12-12" tabindex="-1"><th scope="row"><time datetime="2027-12-12">12</time></th><td class="hijri"><abbr title="13 Rejab 1449H">13 Rej</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:34</td><td>06:58</td><td>13:00</td><td>16:24</td><td>19:01</td><td>20:15</td><td class="notes"></td></tr>
+      <tr id="date-12-13" tabindex="-1"><th scope="row"><time datetime="2027-12-13">13</time></th><td class="hijri"><abbr title="14 Rejab 1449H">14 Rej</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:35</td><td>06:58</td><td>13:01</td><td>16:25</td><td>19:01</td><td>20:16</td><td class="notes"></td></tr>
+      <tr id="date-12-14" tabindex="-1"><th scope="row"><time datetime="2027-12-14">14</time></th><td class="hijri"><abbr title="15 Rejab 1449H">15 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:35</td><td>06:59</td><td>13:01</td><td>16:25</td><td>19:02</td><td>20:16</td><td class="notes"></td></tr>
+      <tr id="date-12-15" tabindex="-1"><th scope="row"><time datetime="2027-12-15">15</time></th><td class="hijri"><abbr title="16 Rejab 1449H">16 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:35</td><td>06:59</td><td>13:02</td><td>16:26</td><td>19:02</td><td>20:17</td><td class="notes"></td></tr>
+      <tr id="date-12-16" tabindex="-1"><th scope="row"><time datetime="2027-12-16">16</time></th><td class="hijri"><abbr title="17 Rejab 1449H">17 Rej</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:36</td><td>07:00</td><td>13:02</td><td>16:26</td><td>19:03</td><td>20:17</td><td class="notes"></td></tr>
+      <tr id="date-12-17" tabindex="-1"><th scope="row"><time datetime="2027-12-17">17</time></th><td class="hijri"><abbr title="18 Rejab 1449H">18 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:36</td><td>07:00</td><td>13:03</td><td>16:27</td><td>19:03</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-12-18" tabindex="-1"><th scope="row"><time datetime="2027-12-18">18</time></th><td class="hijri"><abbr title="19 Rejab 1449H">19 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:37</td><td>07:01</td><td>13:03</td><td>16:27</td><td>19:03</td><td>20:18</td><td class="notes"></td></tr>
+      <tr id="date-12-19" tabindex="-1"><th scope="row"><time datetime="2027-12-19">19</time></th><td class="hijri"><abbr title="20 Rejab 1449H">20 Rej</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:37</td><td>07:01</td><td>13:04</td><td>16:28</td><td>19:04</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-12-20" tabindex="-1"><th scope="row"><time datetime="2027-12-20">20</time></th><td class="hijri"><abbr title="21 Rejab 1449H">21 Rej</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:38</td><td>07:02</td><td>13:04</td><td>16:28</td><td>19:04</td><td>20:19</td><td class="notes"></td></tr>
+      <tr id="date-12-21" tabindex="-1"><th scope="row"><time datetime="2027-12-21">21</time></th><td class="hijri"><abbr title="22 Rejab 1449H">22 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:38</td><td>07:02</td><td>13:05</td><td>16:29</td><td>19:05</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-12-22" tabindex="-1"><th scope="row"><time datetime="2027-12-22">22</time></th><td class="hijri"><abbr title="23 Rejab 1449H">23 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:39</td><td>07:03</td><td>13:05</td><td>16:29</td><td>19:05</td><td>20:20</td><td class="notes"></td></tr>
+      <tr id="date-12-23" tabindex="-1"><th scope="row"><time datetime="2027-12-23">23</time></th><td class="hijri"><abbr title="24 Rejab 1449H">24 Rej</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:39</td><td>07:03</td><td>13:06</td><td>16:30</td><td>19:06</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-12-24" tabindex="-1"><th scope="row"><time datetime="2027-12-24">24</time></th><td class="hijri"><abbr title="25 Rejab 1449H">25 Rej</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:40</td><td>07:04</td><td>13:06</td><td>16:30</td><td>19:06</td><td>20:21</td><td class="notes"></td></tr>
+      <tr id="date-12-25" tabindex="-1"><th scope="row"><time datetime="2027-12-25">25</time></th><td class="hijri"><abbr title="26 Rejab 1449H">26 Rej</abbr></td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:40</td><td>07:04</td><td>13:07</td><td>16:31</td><td>19:07</td><td>20:22</td><td class="notes"><span class="note public"><span class="sr-only">Public holiday. </span>Christmas Day</span></td></tr>
+      <tr id="date-12-26" tabindex="-1"><th scope="row"><time datetime="2027-12-26">26</time></th><td class="hijri"><abbr title="27 Rejab 1449H">27 Rej</abbr></td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:41</td><td>07:05</td><td>13:07</td><td>16:31</td><td>19:07</td><td>20:22</td><td class="notes"><span class="note islamic"><span class="sr-only">Islamic event. </span>Israk Mikraj</span></td></tr>
+      <tr id="date-12-27" tabindex="-1"><th scope="row"><time datetime="2027-12-27">27</time></th><td class="hijri"><abbr title="28 Rejab 1449H">28 Rej</abbr></td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:41</td><td>07:05</td><td>13:08</td><td>16:32</td><td>19:08</td><td>20:23</td><td class="notes"><span class="note school"><span class="sr-only">School date. </span>School day off <span aria-hidden="true">·</span> Christmas Day in lieu</span></td></tr>
+      <tr id="date-12-28" tabindex="-1"><th scope="row"><time datetime="2027-12-28">28</time></th><td class="hijri"><abbr title="29 Rejab 1449H">29 Rej</abbr></td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:42</td><td>07:06</td><td>13:08</td><td>16:32</td><td>19:08</td><td>20:23</td><td class="notes"></td></tr>
+      <tr id="date-12-29" tabindex="-1"><th scope="row"><time datetime="2027-12-29">29</time></th><td class="hijri"><abbr title="30 Rejab 1449H">30 Rej</abbr></td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:42</td><td>07:06</td><td>13:09</td><td>16:32</td><td>19:09</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-12-30" tabindex="-1"><th scope="row"><time datetime="2027-12-30">30</time></th><td class="hijri"><abbr title="1 Syaaban 1449H">01 Sya</abbr></td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:43</td><td>07:06</td><td>13:09</td><td>16:33</td><td>19:09</td><td>20:24</td><td class="notes"></td></tr>
+      <tr id="date-12-31" tabindex="-1"><th scope="row"><time datetime="2027-12-31">31</time></th><td class="hijri"><abbr title="2 Syaaban 1449H">02 Sya</abbr></td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:43</td><td>07:07</td><td>13:09</td><td>16:33</td><td>19:10</td><td>20:25</td><td class="notes"></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<div class="timetable-sources">
+  <p>Times are in 24-hour Singapore time.</p>
+  <p>Sources · <a href="https://www.muis.gov.sg/resources/islamic-calendar/">MUIS</a> · <a href="https://www.mom.gov.sg/employment-practices/public-holidays">MOM</a> · <a href="https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027">MOE</a></p>
+</div>
+</main>
+<nav class="footer-nav" aria-label="Site navigation">
+  <a href="/" class="nav-link">Home</a>
+  <span class="nav-separator">•</span>
+  <a href="/about.html" class="nav-link">About</a>
+  <span class="nav-separator">•</span>
+  <a href="/blog" class="nav-link">Blog</a>
+  <span class="nav-separator">•</span>
+  <a href="https://api.prayertimes.sg" class="nav-link">API</a>
+</nav>
+<footer class="site-footer">
+  <div class="site-footer-button">
+    <a href="https://en.wikipedia.org/wiki/Rajab" aria-label="Salam Rejab — read about Rajab on Wikipedia">
+      <img src="/assets/buttons/salam-rejab.png" alt="Salam Rejab — PrayerTimesSG" width="88" height="31" loading="lazy" decoding="async">
+    </a>
+    <a href="https://tinylytics.app/public/BXTp9qxuuwQ3bisB6ohq" target="_blank" rel="noopener noreferrer">
+      <img src="https://tinylytics.app/badges/ZXsH-oBVTHiZp-DDNqx5/button.svg" width="88" height="31" alt="Site hits">
+    </a>
+  </div>
+  <a class="footer-uptime" href="https://status.prayertimes.sg/" data-uptime-state="unknown" aria-labelledby="footer-uptime-text" aria-describedby="footer-uptime-description">
+    <span class="footer-uptime-dot" aria-hidden="true"></span>
+    <span id="footer-uptime-text" aria-live="polite" aria-atomic="true"><strong class="footer-uptime-percentage" hidden></strong><span class="footer-uptime-message">Status unavailable</span><span class="footer-uptime-state"></span></span>
+  </a>
+  <span id="footer-uptime-description" hidden>The percentage represents combined 30-day uptime for PrayerTimesSG and the Prayer Times API.</span>
+  <p>© 2025 - <span id="copyright-year">2026</span> PrayerTimesSG</p>
+  <p>
+    Made by Roqom. Maintained by
+    <a href="https://berlime.com/" class="site-footer-link">
+      <img src="https://www.google.com/s2/favicons?domain=berlime.com&amp;sz=64" alt="" width="16" height="16">
+      <strong>berlime.com</strong>
+    </a>
+  </p>
+</footer>
+<script src="/footer.js"></script>
+</div>
+<a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+<script>
+  const singaporeDate = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+
+  function markToday() {
+    const [day, month, year] = singaporeDate.format(new Date()).split('/');
+    const previous = document.querySelector('.today-row');
+    const row = year === '2027' ? document.getElementById(`date-${month}-${day}`) : null;
+    if (previous && previous !== row) {
+      previous.classList.remove('today-row');
+      previous.querySelector('time').removeAttribute('aria-current');
+    }
+    if (row) {
+      row.classList.add('today-row');
+      row.querySelector('time').setAttribute('aria-current', 'date');
+    }
+  }
+
+  markToday();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) markToday();
+  });
+</script>
+</body>
+</html>
