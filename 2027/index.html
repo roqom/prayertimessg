@@ -226,6 +226,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .back-to-top:hover { background: #f36764; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 47.99rem) {
+    /* One native scroll surface keeps all months in the same frame during a swipe. */
+    body { padding: 0; }
+    .page {
+      height: 100vh;
+      height: 100dvh;
+      overflow: auto;
+      container-type: inline-size;
+    }
+    .year { min-width: 54rem; padding-bottom: 5rem; }
+    header, .month-heading, .timetable-sources, .footer-nav, .site-footer {
+      position: sticky;
+      left: 0;
+      width: calc(100vw - 2rem);
+      width: 100cqw;
+      max-width: none;
+      margin-inline: 0;
+    }
     .month-links {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -235,14 +252,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     main section + section { margin-top: 0; }
     main section:not(:last-of-type) .timetable-scroll { padding-bottom: 3.5rem; }
     .month-heading {
-      position: sticky;
       top: 0;
       z-index: 1;
       padding-block: .625rem;
       margin-bottom: 0;
       background: var(--background);
     }
-    .timetable-scroll { padding-top: .775rem; isolation: isolate; }
+    .timetable-scroll { overflow: visible; padding-top: .775rem; isolation: isolate; }
+    .notes { line-height: 1.35; }
     table { border-collapse: separate; border-spacing: 0; }
     /* Leave room for the full Notes column beside the pinned date at 320px. */
     col.date { width: 2.5rem; }
@@ -265,8 +282,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 </style>
 </head>
-<body id="top">
+<body>
 <div class="page">
+<div class="year" id="top">
 <header>
   <h1><span class="title-accent">2027</span> / 1448H - 1449H</h1>
   <p>Singapore's prayer timetable, Islamic calendar &amp; key events, and public &amp; school holidays.</p>
@@ -337,7 +355,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <li><a href="#date-09-03"><time datetime="2027-09-03">03 Sep</time><span>Teachers’ Day</span></a></li>
       <li><a href="#date-09-04"><time datetime="2027-09-04">04 Sep</time><span>School vacation to 12 Sep</span></a></li>
       <li><a href="#date-10-08"><time datetime="2027-10-08">08 Oct</time><span>Children’s Day (primary schools and primary sections only)</span></a></li>
-      <li><a href="#date-11-20"><time datetime="2027-11-20">20 Nov</time><span>School vacation to 31 Dec · MOE kindergarten, primary and secondary</span></a></li>
+      <li><a href="#date-11-20"><time datetime="2027-11-20">20 Nov</time><span>School vacation to 31 Dec · MOE kindergarten, pri &amp; sec</span></a></li>
       <li><a href="#date-11-27"><time datetime="2027-11-27">27 Nov</time><span>School vacation to 31 Dec · JC 1, MI 1 and MI 2</span></a></li>
       <li><a href="#date-12-27"><time datetime="2027-12-27">27 Dec</time><span>Christmas Day (day off in lieu)</span></a></li>
         </ul>
@@ -786,7 +804,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <tr id="date-11-17" tabindex="-1"><th scope="row"><time datetime="2027-11-17">17</time></th><td class="hijri" title="18 Jamadilakhir 1449H">18 Jamadilakhir</td><td class="weekday"><abbr title="Wednesday">Wed</abbr></td><td>05:27</td><td>06:49</td><td>12:51</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
       <tr id="date-11-18" tabindex="-1"><th scope="row"><time datetime="2027-11-18">18</time></th><td class="hijri" title="19 Jamadilakhir 1449H">19 Jamadilakhir</td><td class="weekday"><abbr title="Thursday">Thu</abbr></td><td>05:27</td><td>06:49</td><td>12:52</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
       <tr id="date-11-19" tabindex="-1"><th scope="row"><time datetime="2027-11-19">19</time></th><td class="hijri" title="20 Jamadilakhir 1449H">20 Jamadilakhir</td><td class="weekday"><abbr title="Friday">Fri</abbr></td><td>05:27</td><td>06:49</td><td>12:52</td><td>16:14</td><td>18:52</td><td>20:05</td><td class="notes"></td></tr>
-      <tr id="date-11-20" tabindex="-1"><th scope="row"><time datetime="2027-11-20">20</time></th><td class="hijri" title="21 Jamadilakhir 1449H">21 Jamadilakhir</td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:28</td><td>06:49</td><td>12:52</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 20 Nov–31 Dec · MOE kindergarten, primary and secondary</span></td></tr>
+      <tr id="date-11-20" tabindex="-1"><th scope="row"><time datetime="2027-11-20">20</time></th><td class="hijri" title="21 Jamadilakhir 1449H">21 Jamadilakhir</td><td class="weekday"><abbr title="Saturday">Sat</abbr></td><td>05:28</td><td>06:49</td><td>12:52</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"><span class="note vacation">School vacation <span aria-hidden="true">·</span> 20 Nov–31 Dec · MOE kindergarten, pri &amp; sec</span></td></tr>
       <tr id="date-11-21" tabindex="-1"><th scope="row"><time datetime="2027-11-21">21</time></th><td class="hijri" title="22 Jamadilakhir 1449H">22 Jamadilakhir</td><td class="weekday"><abbr title="Sunday">Sun</abbr></td><td>05:28</td><td>06:50</td><td>12:52</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"></td></tr>
       <tr id="date-11-22" tabindex="-1"><th scope="row"><time datetime="2027-11-22">22</time></th><td class="hijri" title="23 Jamadilakhir 1449H">23 Jamadilakhir</td><td class="weekday"><abbr title="Monday">Mon</abbr></td><td>05:28</td><td>06:50</td><td>12:53</td><td>16:15</td><td>18:53</td><td>20:06</td><td class="notes"></td></tr>
       <tr id="date-11-23" tabindex="-1"><th scope="row"><time datetime="2027-11-23">23</time></th><td class="hijri" title="24 Jamadilakhir 1449H">24 Jamadilakhir</td><td class="weekday"><abbr title="Tuesday">Tue</abbr></td><td>05:28</td><td>06:50</td><td>12:53</td><td>16:16</td><td>18:53</td><td>20:07</td><td class="notes"></td></tr>
@@ -879,28 +897,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </footer>
 <script src="/footer.js"></script>
 </div>
+</div>
 <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 <script>
-  const timetables = document.querySelectorAll('.timetable-scroll');
-  const mobile = window.matchMedia('(max-width: 47.99rem)');
-  let sharedLeft = 0;
-
-  function alignTimetables(source) {
-    // Clamp elastic overscroll and ignore scroll events from the synced tables.
-    const left = Math.max(0, Math.min(source.scrollLeft, source.scrollWidth - source.clientWidth));
-    if (left === sharedLeft) return;
-    sharedLeft = left;
-    for (const table of timetables) {
-      if (table !== source && table.scrollLeft !== left) table.scrollLeft = left;
-    }
-  }
-
-  for (const table of timetables) {
-    table.addEventListener('scroll', () => {
-      if (mobile.matches) alignTimetables(table);
-    }, { passive: true });
-  }
-
   const singaporeDate = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit'
   });
