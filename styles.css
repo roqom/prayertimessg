@@ -434,6 +434,33 @@ a.blog-tag:hover {
   text-decoration: underline;
 }
 
+.almanac-link {
+  display: block;
+  width: fit-content;
+  margin: clamp(1.5rem, 5vw, 2.5rem) auto 0;
+  color: var(--color-black);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.almanac-year {
+  color: var(--color-red);
+}
+
+.almanac-link svg {
+  vertical-align: middle;
+}
+
+.almanac-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.almanac-link + .footer-nav {
+  margin-block: clamp(1.5rem, 5vw, 2.5rem);
+}
+
 /* Footer navigation */
 .footer-nav {
   margin-top: 2rem;
@@ -444,7 +471,7 @@ a.blog-tag:hover {
 }
 
 .nav-link {
-  color: #c0c0c0;
+  color: #6b6b6b;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -458,7 +485,7 @@ a.blog-tag:hover {
 }
 
 .nav-separator {
-  color: #c0c0c0;
+  color: #6b6b6b;
   margin: 0 0.5rem;
 }
 
@@ -473,17 +500,6 @@ a.blog-tag:hover {
 
 .site-footer p {
   margin: 0.25rem 0;
-}
-
-.site-footer-button {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1.125rem;
-}
-
-.site-footer-button img {
-  display: block;
 }
 
 .footer-uptime {
@@ -567,6 +583,7 @@ a.blog-tag:hover {
 }
 
 .site-footer-link {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;

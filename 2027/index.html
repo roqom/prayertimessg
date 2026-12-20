@@ -166,6 +166,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   h1, h2, p { margin: 0; }
   h1 { font-size: clamp(1.625rem, 4.5vw, 2.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
   .title-accent { color: var(--accent); }
+  .home-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding-block: .375rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    text-decoration: none;
+  }
+  .home-link:hover, .home-link:focus-visible { text-decoration: underline; }
   header p { margin-top: .5rem; color: #6b6b6b; font-size: .95rem; letter-spacing: .01em; }
   header { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
   header > nav { margin-top: 2.25rem; }
@@ -322,6 +332,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body id="top">
 <div class="page">
 <header>
+  <a class="home-link" href="/"><span aria-hidden="true">←</span> PrayerTimes<span class="title-accent">SG</span></a>
   <h1><span class="title-accent">2027</span> / 1448H–1449H</h1>
   <p>Prayer timetable, Islamic calendar, public and school holidays in Singapore.</p>
   <nav aria-labelledby="months-heading">
@@ -916,11 +927,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <a href="https://api.prayertimes.sg" class="nav-link">API</a>
 </nav>
 <footer class="site-footer">
-  <div class="site-footer-button">
-    <a href="https://tinylytics.app/public/BXTp9qxuuwQ3bisB6ohq" target="_blank" rel="noopener noreferrer">
-      <img src="https://tinylytics.app/badges/ZXsH-oBVTHiZp-DDNqx5/button.svg" width="88" height="31" alt="Site hits">
-    </a>
-  </div>
   <a class="footer-uptime" href="https://status.prayertimes.sg/" data-uptime-state="unknown" aria-labelledby="footer-uptime-text" aria-describedby="footer-uptime-description">
     <span class="footer-uptime-dot" aria-hidden="true"></span>
     <span id="footer-uptime-text" aria-live="polite" aria-atomic="true"><strong class="footer-uptime-percentage" hidden></strong><span class="footer-uptime-message">Status unavailable</span><span class="footer-uptime-state"></span></span>
