@@ -225,24 +225,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .back-to-top:hover { background: #f36764; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .month-labels { display: none; }
   @media (max-width: 47.99rem) {
-    /* One native scroll surface keeps all months in the same frame during a swipe. */
-    body { padding: 0; }
-    .page {
-      height: 100vh;
-      height: 100dvh;
-      overflow: auto;
-      container-type: inline-size;
+    .months { position: relative; }
+    .months-scroll {
+      overflow-x: auto;
+      overscroll-behavior-x: none;
     }
-    .year { min-width: 54rem; padding-bottom: 5rem; }
-    header, .month-heading, .timetable-sources, .footer-nav, .site-footer {
-      position: sticky;
-      left: 0;
-      width: calc(100vw - 2rem);
-      width: 100cqw;
-      max-width: none;
-      margin-inline: 0;
+    .months-scroll section { min-width: 54rem; }
+    /* Keep vertical stickiness independent of the horizontal scroll container. */
+    .month-labels {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
     }
+    .month-labels .month-heading { position: sticky; top: 0; }
+    .has-labels section .month-heading { opacity: 0; }
+    .months-scroll .month-heading { position: sticky; left: 0; width: fit-content; }
     .month-links {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -252,8 +253,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     main section + section { margin-top: 0; }
     main section:not(:last-of-type) .timetable-scroll { padding-bottom: 3.5rem; }
     .month-heading {
-      top: 0;
-      z-index: 1;
       padding-block: .625rem;
       margin-bottom: 0;
       background: var(--background);
@@ -282,9 +281,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="page">
-<div class="year" id="top">
 <header>
   <h1><span class="title-accent">2027</span> / 1448H - 1449H</h1>
   <p>Singapore's prayer timetable, Islamic calendar &amp; key events, and public &amp; school holidays.</p>
@@ -364,6 +362,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </header>
 <main>
+<div class="months">
+<div class="months-scroll">
 <section id="Jan" aria-labelledby="Jan-heading">
   <h2 class="month-heading" id="Jan-heading">January</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="January timetable">
@@ -861,6 +861,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </table>
   </div>
 </section>
+</div>
+</div>
 <div class="timetable-sources">
   <p>Times are in 24-hour Singapore time.</p>
   <p>Sources · <a href="https://www.muis.gov.sg/resources/islamic-calendar/">MUIS</a> · <a href="https://www.mom.gov.sg/employment-practices/public-holidays">MOM</a> · <a href="https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027">MOE</a></p>
@@ -897,9 +899,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </footer>
 <script src="/footer.js"></script>
 </div>
-</div>
 <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 <script>
+  // The original headings label the tables. Their visual copies sit outside
+  // the swipe area and only need resizing when the month heights change.
+  if ('ResizeObserver' in window) {
+    const months = document.querySelector('.months');
+    const labels = document.createElement('div');
+    labels.className = 'month-labels';
+    labels.setAttribute('aria-hidden', 'true');
+    const tracks = new Map();
+    for (const section of months.querySelectorAll('section')) {
+      const track = document.createElement('div');
+      const label = section.querySelector('h2').cloneNode(true);
+      label.removeAttribute('id');
+      track.append(label);
+      labels.append(track);
+      tracks.set(section, track);
+    }
+    const sizes = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        tracks.get(target).style.height = contentRect.height + 'px';
+      }
+      months.classList.add('has-labels');
+    });
+    months.append(labels);
+    for (const section of tracks.keys()) sizes.observe(section);
+  }
+
   const singaporeDate = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit'
   });
