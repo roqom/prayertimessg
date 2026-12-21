@@ -168,6 +168,14 @@ body {
   margin-right: 0.05em;
 }
 
+.prayer-item.is-current .prayer-time-value {
+  color: #D32F2F;
+}
+
+.prayer-item.is-current .prayer-name {
+  color: var(--color-black);
+}
+
 .prayer-time-period {
   font-size: 1.5rem;
   font-weight: 300;

@@ -42,6 +42,7 @@ function updateSingaporeClock() {
   singaporeClockTime.dateTime = minute.toISOString();
   singaporeClockTime.textContent = singaporeClockFormat.format(minute).toUpperCase();
   singaporeClock.hidden = false;
+  updatePrayerHighlight(now);
 
   singaporeClockTimer = setTimeout(updateSingaporeClock, MILLISECONDS_PER_MINUTE - elapsedInMinute);
 }
@@ -74,25 +75,44 @@ function renderDates(data) {
   }
 }
 
+let prayerWindows = [];
+
+function updatePrayerHighlight(now) {
+  for (const { item, start, end } of prayerWindows) {
+    item.classList.toggle('is-current', now >= start && now < end);
+  }
+}
+
 function renderPrayerTimes(data) {
   const list = document.getElementById('prayer-times');
   if (!list) return;
 
   const times = data.times_ampm || data.times;
+  const midnight = Date.parse(`${data.date}T00:00:00+08:00`);
+  const starts = [];
   list.innerHTML = PRAYER_ORDER.map(({ key, name }) => {
     const time = times[key];
-    if (!time) return '';
-
     const [, timeValue, period] = time.match(/^(\d{1,2}:\d{2})\s+(AM|PM)$/i) || [null, time, ''];
+    const [hour, minute] = timeValue.split(':').map(Number);
+    const hour24 = period ? hour % 12 + (period.toUpperCase() === 'PM' ? 12 : 0) : hour;
+    starts.push(midnight + (hour24 * 60 + minute) * MILLISECONDS_PER_MINUTE);
     const timeHtml = period
       ? `<span class="prayer-time-value">${timeValue}</span><span class="prayer-time-period">${period}</span>`
       : `<span class="prayer-time-value">${time}</span>`;
 
     return `<li class="prayer-item"><span class="prayer-time">${timeHtml}</span><span class="prayer-name">${name}</span></li>`;
   }).join('');
+  const nextMidnight = midnight + 24 * 60 * MILLISECONDS_PER_MINUTE;
+  prayerWindows = PRAYER_ORDER.map(({ key }, i) => ({
+    item: list.children[i],
+    start: starts[i],
+    end: key === 'syuruk' ? starts[i] + 20 * MILLISECONDS_PER_MINUTE : starts[i + 1] ?? nextMidnight,
+  }));
+  updatePrayerHighlight(Date.now());
 }
 
 function showLoading() {
+  prayerWindows = [];
   const hijriEl = document.getElementById('hijri-date');
   const gregorianEl = document.getElementById('gregorian-date');
   const list = document.getElementById('prayer-times');
