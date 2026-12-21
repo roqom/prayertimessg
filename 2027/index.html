@@ -220,22 +220,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   main section:not(:last-of-type) { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
   main section { scroll-margin-top: .75rem; }
   tbody tr { scroll-margin-top: 4rem; }
-  .month-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: .5rem;
+  /* The year shares the timetable's scroll range across all twelve sections. */
+  .months { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .months-scroll, .timetable-year { grid-area: 1 / 1; }
+  .month-heading, .timetable-year {
     padding-block: .625rem;
     background: var(--background);
   }
-  .month-year {
+  .timetable-year {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    place-self: start end;
+    pointer-events: none;
+  }
+  .timetable-year span {
     color: #909090;
     font-size: .9375rem;
     font-weight: 400;
     letter-spacing: normal;
     white-space: nowrap;
+    vertical-align: baseline;
   }
-  h2 { font-size: clamp(1.35rem, 3.5vw, 1.85rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  h2, .timetable-year { font-size: clamp(1.35rem, 3.5vw, 1.85rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
   .timetable-scroll { position: relative; overflow-x: auto; }
   table {
     width: 100%;
@@ -430,9 +437,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <main>
 <div class="months">
+<p class="timetable-year"><span>2027 / 1448H</span></p>
 <div class="months-scroll">
 <section id="Jan" aria-labelledby="Jan-heading">
-  <h2 class="month-heading" id="Jan-heading">January <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="Jan-heading">January</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="January timetable">
   <table aria-labelledby="Jan-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -474,7 +482,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Feb" aria-labelledby="Feb-heading">
-  <h2 class="month-heading" id="Feb-heading">February <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="Feb-heading">February</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="February timetable">
   <table aria-labelledby="Feb-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -513,7 +521,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Mar" aria-labelledby="Mar-heading">
-  <h2 class="month-heading" id="Mar-heading">March <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="Mar-heading">March</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="March timetable">
   <table aria-labelledby="Mar-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -555,7 +563,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Apr" aria-labelledby="Apr-heading">
-  <h2 class="month-heading" id="Apr-heading">April <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="Apr-heading">April</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="April timetable">
   <table aria-labelledby="Apr-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -596,7 +604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="May" aria-labelledby="May-heading">
-  <h2 class="month-heading" id="May-heading">May <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="May-heading">May</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="May timetable">
   <table aria-labelledby="May-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -638,7 +646,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Jun" aria-labelledby="Jun-heading">
-  <h2 class="month-heading" id="Jun-heading">June <span class="month-year">2027 / 1448H</span></h2>
+  <h2 class="month-heading" id="Jun-heading">June</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="June timetable">
   <table aria-labelledby="Jun-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -679,7 +687,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Jul" aria-labelledby="Jul-heading">
-  <h2 class="month-heading" id="Jul-heading">July <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Jul-heading">July</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="July timetable">
   <table aria-labelledby="Jul-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -721,7 +729,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Aug" aria-labelledby="Aug-heading">
-  <h2 class="month-heading" id="Aug-heading">August <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Aug-heading">August</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="August timetable">
   <table aria-labelledby="Aug-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -763,7 +771,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Sep" aria-labelledby="Sep-heading">
-  <h2 class="month-heading" id="Sep-heading">September <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Sep-heading">September</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="September timetable">
   <table aria-labelledby="Sep-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -804,7 +812,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Oct" aria-labelledby="Oct-heading">
-  <h2 class="month-heading" id="Oct-heading">October <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Oct-heading">October</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="October timetable">
   <table aria-labelledby="Oct-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -846,7 +854,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Nov" aria-labelledby="Nov-heading">
-  <h2 class="month-heading" id="Nov-heading">November <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Nov-heading">November</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="November timetable">
   <table aria-labelledby="Nov-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -887,7 +895,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </section>
 <section id="Dec" aria-labelledby="Dec-heading">
-  <h2 class="month-heading" id="Dec-heading">December <span class="month-year">2027 / 1449H</span></h2>
+  <h2 class="month-heading" id="Dec-heading">December</h2>
   <div class="timetable-scroll" tabindex="0" role="region" aria-label="December timetable">
   <table aria-labelledby="Dec-heading">
     <colgroup><col class="date"><col class="hijri-col"><col class="day"><col class="prayer" span="6"><col></colgroup>
@@ -963,20 +971,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
 <script>
-  const juneHeading = document.getElementById('Jun-heading');
+  const yearHeading = document.querySelector('.timetable-year');
+  const yearLabel = yearHeading.querySelector('span');
   const firstMuharram = document.getElementById('date-06-06');
-  const juneYears = [juneHeading.querySelector('.month-year')];
   const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
-  function updateJuneYear() {
-    const year = firstMuharram.getBoundingClientRect().top <= juneHeading.offsetHeight ? '1449' : '1448';
+  function updateTimetableYear() {
+    const year = firstMuharram.getBoundingClientRect().top <= yearHeading.getBoundingClientRect().bottom ? '1449' : '1448';
     const text = `2027 / ${year}H`;
-    for (const label of juneYears) {
-      if (label.textContent === text) continue;
-      label.textContent = text;
-      if (allowMotion.matches) {
-        label.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-      }
+    if (yearLabel.textContent === text) return;
+    yearLabel.textContent = text;
+    if (allowMotion.matches) {
+      yearLabel.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     }
   }
 
@@ -992,7 +998,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const track = document.createElement('div');
       const label = section.querySelector('h2').cloneNode(true);
       label.removeAttribute('id');
-      if (section.id === 'Jun') juneYears.push(label.querySelector('.month-year'));
       track.append(label);
       labels.append(track);
       tracks.set(section, track);
@@ -1002,16 +1007,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         tracks.get(target).style.height = contentRect.height + 'px';
       }
       months.classList.add('has-labels');
-      updateJuneYear();
+      updateTimetableYear();
     });
     months.append(labels);
     for (const section of tracks.keys()) sizes.observe(section);
   }
 
-  updateJuneYear();
-  window.addEventListener('scroll', updateJuneYear, { passive: true });
-  window.addEventListener('resize', updateJuneYear);
-  window.addEventListener('pageshow', updateJuneYear);
+  updateTimetableYear();
+  window.addEventListener('scroll', updateTimetableYear, { passive: true });
+  window.addEventListener('resize', updateTimetableYear);
+  window.addEventListener('pageshow', updateTimetableYear);
 
   const singaporeDate = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit', day: '2-digit'
