@@ -218,7 +218,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   main { padding-top: 2.75rem; }
   main section + section { margin-top: clamp(3.5rem, 7vw, 6rem); }
   main section, tbody tr { scroll-margin-top: .75rem; }
-  .month-heading { margin-bottom: 1.4rem; }
+  .month-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    margin-bottom: 1.4rem;
+  }
+  .month-heading::after {
+    content: "2027/1448H-1449H";
+    color: #909090;
+    font-size: .9375rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
   h2 { font-size: clamp(1.35rem, 3.5vw, 1.85rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
   .timetable-scroll { position: relative; overflow-x: auto; }
   table {
@@ -290,7 +304,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .month-labels .month-heading { position: sticky; top: 0; }
     .has-labels section .month-heading { opacity: 0; }
-    .months-scroll .month-heading { position: sticky; left: 0; width: fit-content; }
+    .months-scroll .month-heading { position: sticky; left: 0; width: calc(100vw - 2rem); }
     .month-links {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
