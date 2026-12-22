@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const SITE_URL = 'https://www.prayertimes.sg';
+const BLOG_PATH = '/blog/';
 const DESCRIPTION = 'New features, updates, and notes on building PrayerTimesSG.';
 const TAGS = { prayertimessg: '#PrayerTimesSG', display: '#Display', notes: '#Notes' };
 const WEB_LINK = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g;
@@ -43,12 +44,12 @@ function readPost(directory, filename) {
     throw new Error(`${filename}: expected unique tags from ${Object.keys(TAGS).join(', ')}`);
   }
 
-  return { slug, title, date, dateLabel: DATE_FORMAT.format(dateValue), tags, body: body.trim() };
+  return { slug, url: `${BLOG_PATH}${slug}/`, title, date, dateLabel: DATE_FORMAT.format(dateValue), tags, body: body.trim() };
 }
 
 function metadata(post, linkedTags = false) {
   const tags = post.tags.map(tag => linkedTags
-    ? `<a class="blog-tag" data-tag="${tag}" href="/blog?tag=${tag}">${TAGS[tag]}</a>`
+    ? `<a class="blog-tag" data-tag="${tag}" href="${BLOG_PATH}?tag=${tag}">${TAGS[tag]}</a>`
     : `<span class="blog-tag" data-tag="${tag}">${TAGS[tag]}</span>`).join('');
   return `<p class="blog-meta"><time datetime="${post.date}">${post.dateLabel}</time>${tags}</p>`;
 }
@@ -96,14 +97,14 @@ function buildBlog(outputDirectory) {
     `<button class="blog-tag" type="button" data-tag="${tag}" aria-pressed="${tag === 'all'}" aria-controls="blog-posts">${label}</button>`).join('\n');
   const postItems = posts.map(post => `
       <li data-tags="${post.tags.join(' ')}">
-        <h2 class="blog-post-title"><a href="/blog/${post.slug}">${escapeHtml(post.title)}</a></h2>
+        <h2 class="blog-post-title"><a href="${post.url}">${escapeHtml(post.title)}</a></h2>
         ${metadata(post)}
       </li>`).join('');
 
   writePage(outputBlog, {
     title: 'Blog',
     description: DESCRIPTION,
-    url: '/blog',
+    url: BLOG_PATH,
     index: true,
     content: `<h1 class="content-heading">Blog</h1>
     <p class="content-text">${DESCRIPTION}</p>
@@ -119,18 +120,18 @@ function buildBlog(outputDirectory) {
     writePage(path.join(outputBlog, post.slug), {
       title: post.title,
       description: post.body.split(/\n[ \t]*\n/, 1)[0].replace(WEB_LINK, '$1').replace(/\s+/g, ' ').slice(0, 160),
-      url: `/blog/${post.slug}`,
+      url: post.url,
       content: `<article class="blog-article">
       <h1 class="content-heading">${escapeHtml(post.title)}</h1>
       ${metadata(post, true)}
       ${renderBody(post.body)}
     </article>
-    <p class="blog-back"><a href="/blog">← Back to blog</a></p>`,
+    <p class="blog-back"><a href="${BLOG_PATH}">← Back to blog</a></p>`,
     });
   }
 
   const sitemap = fs.readFileSync(path.join(__dirname, 'sitemap.xml'), 'utf8');
-  const blogUrls = ['/blog', ...posts.map(post => `/blog/${post.slug}`)];
+  const blogUrls = [BLOG_PATH, ...posts.map(post => post.url)];
   const entries = blogUrls.map(url => `  <url><loc>${SITE_URL}${url}</loc></url>`).join('\n');
   fs.writeFileSync(path.join(outputDirectory, 'sitemap.xml'), sitemap.replace('</urlset>', `${entries}\n</urlset>`));
   console.log(`Built blog index and ${posts.length} post(s).`);

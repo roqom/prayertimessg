@@ -6,7 +6,7 @@ tags: [prayertimessg]
 
 I’ve been wanting to write a post on the new health page, a.k.a. the [status page](https://status.prayertimes.sg), but I’ve been putting it off. I’ve been busy lately with work and moving to a new home, and tired most of the time.
 
-Anyway, we have a new status page! It’s basically an update to the old [health page](https://prayertimes.sg/health), but with a better way of presenting the information.
+Anyway, we have a new status page! It’s basically an update to the old [health page](https://www.prayertimes.sg/health), but with a better way of presenting the information.
 
 You see, there are two parts to PrayerTimesSG: one is the main site, prayertimes.sg, and the other is the API, [api.prayertimes.sg](https://api.prayertimes.sg) which serves the prayer time data.
 
