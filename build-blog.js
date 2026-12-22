@@ -16,7 +16,9 @@ function escapeHtml(value) {
 }
 
 function renderInline(text) {
-  return escapeHtml(text).replace(WEB_LINK, '<a href="$2">$1</a>');
+  return escapeHtml(text)
+    .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,!?]|$)/g, '$1<em>$2</em>')
+    .replace(WEB_LINK, '<a href="$2">$1</a>');
 }
 
 function readPost(directory, filename) {
