@@ -12,21 +12,70 @@ updateCopyrightYear();
 window.addEventListener('pageshow', updateCopyrightYear);
 
 const uptimeLink = document.querySelector('.footer-uptime');
-const uptimeEndpoint = 'https://thunderclap.app/widgets/status_pages/Q9PmJWHDwEO-dt8j.json?days=30';
+const monitorPaths = {
+  website: 'monitors/nQ1ZIfzrQvIfMB-Z',
+  api: 'monitors/UVYewStVKRQXLZ0C',
+};
+
+function validPercent(value) {
+  return Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
+async function readMonitor(path, signal) {
+  try {
+    const response = await fetch('https://thunderclap.app/widgets/' + path + '.json?days=30', {
+      signal, cache: 'no-store', credentials: 'omit',
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!['up', 'down', 'checking', 'degraded', 'paused', 'pending'].includes(data?.state)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+// Always use one refresh batch. Missing data cannot prove health or erase a known outage.
+function summarizeMonitors(website, api) {
+  const states = [website?.state, api?.state];
+  let state = 'unknown';
+  if (states.includes('down')) state = 'major_outage';
+  else if (states.includes('degraded')) state = 'partial_outage';
+  else if (states.includes('checking')) state = 'checking';
+  else if (states.every(s => s === 'paused')) state = 'paused';
+  else if (states.every(s => s === 'up')) state = 'operational';
+
+  const hasUptime = states.every(s => ['up', 'down', 'degraded', 'checking'].includes(s))
+    && validPercent(website.uptime) && validPercent(api.uptime);
+  return { state, uptime: hasUptime ? (website.uptime + api.uptime) / 2 : null };
+}
+
+async function readMonitors() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const [website, api] = await Promise.all([
+      readMonitor(monitorPaths.website, controller.signal),
+      readMonitor(monitorPaths.api, controller.signal),
+    ]);
+    return { website, api, overall: summarizeMonitors(website, api) };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 const uptimeStates = {
   operational: 'Operational',
   partial_outage: 'Partial outage',
   major_outage: 'Major outage',
-  unknown: 'Unknown',
+  checking: 'Investigating',
+  paused: 'Monitoring paused',
+  unknown: 'Status unavailable',
 };
 const preciseUptimeFormat = new Intl.NumberFormat('en-SG', { maximumSignificantDigits: 21, useGrouping: false });
 const uptimeRefreshInterval = 60000;
 let uptimeRefreshTimer;
 let uptimeRequestPending = false;
-
-function isValidUptime(value) {
-  return Number.isFinite(value) && value >= 0 && value <= 100;
-}
 
 function formatUptime(uptime) {
   const rounded = uptime.toFixed(2);
@@ -36,16 +85,13 @@ function formatUptime(uptime) {
   return rounded;
 }
 
-function renderFooterUptime(data) {
+function renderFooterUptime({ state, uptime }) {
   const message = uptimeLink.querySelector('.footer-uptime-message');
   const percentage = uptimeLink.querySelector('.footer-uptime-percentage');
   const stateText = uptimeLink.querySelector('.footer-uptime-state');
-  const validUptime = isValidUptime(data?.uptime);
-  const state = validUptime && typeof data.state === 'string' && Object.hasOwn(uptimeStates, data.state)
-    ? data.state
-    : 'unknown';
-  const value = validUptime ? `${formatUptime(data.uptime)}%` : '';
-  const label = validUptime ? ' uptime over 30 days' : 'Status unavailable';
+  const validUptime = validPercent(uptime);
+  const value = validUptime ? `${formatUptime(uptime)}%` : '';
+  const label = validUptime ? ' uptime over 30 days' : uptimeStates[state];
   const description = validUptime ? `. Current system status: ${uptimeStates[state]}.` : '';
 
   // Unchanged reads should not produce a new screen-reader announcement.
@@ -62,16 +108,10 @@ function renderFooterUptime(data) {
 async function loadFooterUptime() {
   if (uptimeRequestPending) return;
   uptimeRequestPending = true;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch(uptimeEndpoint, { signal: controller.signal });
-    if (!response.ok) throw new Error('Status request failed');
-    renderFooterUptime(await response.json());
-  } catch {
-    renderFooterUptime(null);
+    const { overall } = await readMonitors();
+    renderFooterUptime(overall);
   } finally {
-    clearTimeout(timeout);
     uptimeRequestPending = false;
   }
 }

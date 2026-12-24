@@ -537,6 +537,7 @@ a.blog-tag:hover {
   --uptime-number-dark-color: #6ee7b7;
 }
 
+.footer-uptime[data-uptime-state="checking"],
 .footer-uptime[data-uptime-state="partial_outage"] {
   --uptime-dot-color: #f59e0b;
   --uptime-number-color: #92400e;
